@@ -64,3 +64,8 @@ window.SEG = {
   ],
 };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"chnpp_nsc": "assets/img/chnpp_nsc.jpg"});
+window.SEG.inserts = [
+  { t0: TS['16'][13] + 0.1, t1: TS['16'][15], src: "chnpp_nsc", cap: "Чернобыльская АЭС сегодня" }
+];

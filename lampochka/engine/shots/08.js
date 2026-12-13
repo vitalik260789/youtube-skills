@@ -106,3 +106,9 @@ window.SEG = {
   ],
 };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"sg_real": "assets/img/sg_real.jpg", "kalinin_new": "assets/img/kalinin_new.jpg"});
+window.SEG.inserts = [
+  { t0: TS['08'][2] + 0.1, t1: TS['08'][4] + 0.2, src: "sg_real", cap: "парогенератор" },
+  { t0: TS['08'][16], t1: TS['08'][16] + 4, src: "kalinin_new" }
+];

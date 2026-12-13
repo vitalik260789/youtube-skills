@@ -85,3 +85,10 @@ window.SEG = {
   ],
 };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"trafo": "assets/img/trafo.jpg", "rostov": "assets/img/rostov.jpg", "diesels": "assets/img/diesels.jpg"});
+window.SEG.inserts = [
+  { t0: TS['10'][1] + 0.1, t1: TS['10'][2], src: "trafo", cap: "трансформатор" },
+  { t0: TS['10'][4], t1: TS['10'][6] + -0.2, src: "rostov", cap: "от станции — в сеть" },
+  { t0: TS['10'][12] + 0.1, t1: TS['10'][13], src: "diesels", cap: "резервные дизель-генераторы" }
+];

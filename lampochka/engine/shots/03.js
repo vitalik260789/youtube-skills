@@ -134,3 +134,9 @@ window.SEG = {
       fx: (g, lt) => { badge(g, 'СТРОЯТ СЕРИЙНО', W / 2, H - 150, eo(seg(lt, 1.3, 1.8)), { size: 50 }); } },
   ],
 };
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"obninsk1": "assets/img/obninsk1.jpg", "balakovo": "assets/img/balakovo.jpg"});
+window.SEG.inserts = [
+  { t0: 3.9, t1: 12.0, src: "obninsk1", cap: "Обнинская АЭС, 1954 — первая в мире" },
+  { t0: 20.1, t1: 27.0, src: "balakovo", cap: "Балаковская АЭС — серийные ВВЭР-1000" }
+];

@@ -97,3 +97,8 @@ window.SEG = {
   ],
 };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"mobile_diesel": "assets/img/mobile_diesel.jpg"});
+window.SEG.inserts = [
+  { t0: TS['17'][29] + 0.1, t1: TS['17'][30], src: "mobile_diesel", cap: "передвижные дизель-генераторы" }
+];

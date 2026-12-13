@@ -65,3 +65,9 @@ window.SEG = {
   ],
 };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"lines2": "assets/img/lines2.jpg", "npp_night": "assets/img/npp_night.jpg"});
+window.SEG.inserts = [
+  { t0: TS['12'][11] + 0.1, t1: TS['12'][12], src: "lines2", cap: "первые мегаватты — в сеть" },
+  { t0: TS['12'][15] + 0.3, t1: TS['12'][16] + 4, src: "npp_night", cap: "круглые сутки, десятилетиями" }
+];

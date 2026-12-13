@@ -1,0 +1,30 @@
+r_fuelrod	3	fuel rods
+r_ctrl	3	control room power plant
+r_dome	3	reactor containment dome
+r_nv2b	3	Novovoronezh II construction
+r_build	3	nuclear power plant construction site
+r_crane	2	polar crane reactor building
+r_dosi	3	dosimeter
+r_geiger	2	Geiger counter
+r_plane	3	airplane window clouds
+r_pripyat	3	Pripyat
+r_chctrl	2	Chernobyl control room
+r_uore	2	uranium ore
+r_pool	3	reactor pool water
+r_genrot	3	generator rotor
+r_pipes	3	power plant pipes
+r_steam	2	steam pipeline
+r_enrich	2	uranium enrichment plant
+r_tvel	2	fuel assembly manufacturing
+r_rcp	2	reactor coolant pump
+r_fire	2	fire truck pumping water
+r_ocean	2	tsunami 2011 Japan
+r_wind	2	nuclear power plant winter
+r_scram	2	reactor scram control rods
+r_relay	2	electrical switchgear
+r_meter	2	electricity meter
+r_socket	2	electrical outlet
+r_house	2	city lights night aerial
+r_engineer	3	nuclear engineers
+r_iaea	3	IAEA inspection nuclear plant
+r_ccr	2	operators control room nuclear

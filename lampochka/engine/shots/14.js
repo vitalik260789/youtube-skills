@@ -206,3 +206,9 @@ window.SEG = {
   ],
 };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"balakovo_air": "assets/img/balakovo_air.jpg", "nvaes2_units12": "assets/img/nvaes2_units12.jpg"});
+window.SEG.inserts = [
+  { t0: TS['14'][0] + 0.1, t1: TS['14'][2], src: "balakovo_air" },
+  { t0: TS['14'][8], t1: TS['14'][9], src: "nvaes2_units12", cap: "двойная оболочка ВВЭР-1200" }
+];

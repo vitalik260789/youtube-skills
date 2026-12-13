@@ -75,3 +75,8 @@ window.SEG = {
   ],
 };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"turbine_hall": "assets/img/turbine_hall.jpg"});
+window.SEG.inserts = [
+  { t0: TS['09'][0] + 0.1, t1: TS['09'][2], src: "turbine_hall", cap: "машинный зал" }
+];
