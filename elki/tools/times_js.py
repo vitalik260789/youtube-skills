@@ -4,7 +4,7 @@ python3 tools/times_js.py"""
 import json, pathlib, re, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 out = {}
-for b in [f"{i:02d}" for i in range(7, 19)]:
+for b in [f"{i:02d}" for i in range(1, 16)]:
     p = ROOT / "voice" / "align" / f"{b}_sentences.json"
     if p.exists():
         out[b] = [round(s["t0"], 2) for s in json.loads(p.read_text(encoding="utf-8"))]

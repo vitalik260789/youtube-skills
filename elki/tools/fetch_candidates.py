@@ -14,10 +14,14 @@ for line in open(sys.argv[1], encoding="utf-8"):
         print("search failed", key, e); continue
     for i, m in enumerate(res):
         dest = out / f"{key}_{i}.jpg"
-        try:
-            with urllib.request.urlopen(urllib.request.Request(m["url"], headers=UA), timeout=180) as r: dest.write_bytes(r.read())
-        except Exception as e:
-            print("dl failed", key, i, e); continue
+        ok = False
+        for att in range(5):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(m["url"], headers=UA), timeout=180) as r: dest.write_bytes(r.read())
+                ok = True; break
+            except Exception as e:
+                print("dl retry", key, i, e); time.sleep(15 * (att + 1))
+        if not ok: continue
         m["file"] = f"assets/cand/{dest.name}"; m["key"] = key; m["q"] = q
         idx.write(json.dumps(m, ensure_ascii=False) + "\n"); idx.flush()
-        print(key, i, m["license"], m["title"]); time.sleep(1)
+        print(key, i, m["license"], m["title"]); time.sleep(4)
