@@ -93,8 +93,8 @@ function draw(t, act) {
     top = s;
   });
   resetCtx(ctx);
-  // подпись источника для текущего кадра
-  for (const s of act) if (s.credit) {
+  // подписи источников на экран не выводятся (пользователь просил убрать); авторы — в описании ролика
+  if (window.SHOW_CREDITS) for (const s of act) if (s.credit) {
     const lt = t - s.t0;
     const a = Math.min(seg(lt, 0.3, 0.9), 1 - seg(lt, s.d - 0.2, s.d + 0.1));
     if (a > 0) credit(ctx, s.credit, a);
