@@ -190,7 +190,7 @@ function catcherScene(g, lt) {
   badge(g, 'фундамент цел', cx + 400, 200, eo(seg(lt, t(42), t(42) + .4)), { size: 44, bg: C.g, color: '#062a14' });
 }
 window.SEG = {
-  img: { fuku: 'assets/img/fukushima_dg.jpg' },
+  img: { fuku: 'assets/img/fuku_unit.jpg' },
   shots: [
     { t0: 0, type: 'custom', trans: 0, fn: introScene },
     { t0: T[3] - .1, type: 'custom', trans: .35, fn: barriersScene },

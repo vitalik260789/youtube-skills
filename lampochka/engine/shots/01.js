@@ -1,6 +1,6 @@
 // Блок 01 — хук + интро канала (21.5 с)
 window.SEG = {
-  img: { laes: 'assets/img/laes2_01.jpg', fuku: 'assets/img/fukushima_dg.jpg', nv: 'assets/img/nvaes_both.jpg' },
+  img: { laes: 'assets/img/laes2_01.jpg', fuku: 'assets/img/fuku_aerial.jpg', nv: 'assets/img/nvaes_both.jpg' },
   shots: [
     { t0: 0, type: 'blackout', src: 'laes', cut: 2.6, trans: 0,
       cam: { from: [1.05, .32, .62, 0], to: [1.32, .3, .7, -1] }, credit: 'Фото: Екатерина Борисова, CC BY-SA 4.0, Wikimedia Commons',
@@ -10,7 +10,7 @@ window.SEG = {
     { t0: 4.7, type: 'photo', src: 'fuku', trans: .25, cam: { from: [1.0, .4, .45, 0], to: [1.25, .4, .35, 0] },
       opt: { filter: 'contrast(1.15) saturate(.6)', tint: 'rgba(255,40,30,.55)' },
       credit: 'Фото: DigitalGlobe, CC BY-SA 3.0, Wikimedia Commons',
-      labels: [{ u: .4, v: .28, text: 'Фукусима-1, март 2011', t0: .6, dx: 160, dy: -60 }] },
+      labels: [{ u: .57, v: .5, text: 'Фукусима-1', t0: .6, dx: 160, dy: -60 }] },
     { t0: 7.6, type: 'text', trans: .2, lines: [{ s: 'А вот и нет.', t0: .03, size: 130, color: C.g }] },
     { t0: 8.45, type: 'photo', src: 'nv', trans: .35, cam: { from: [1.0, .4, .6, 0], to: [1.55, .42, .6, 0] },
       credit: 'Фото: Сергей Дорохов, CC BY 3.0, Wikimedia Commons',

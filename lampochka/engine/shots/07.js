@@ -77,6 +77,8 @@ function vesselScene(g, lt, s) {
   const wa = eo(seg(lt, t(12), t(12) + .4)) * (1 - seg(lt, t(13) - .3, t(13)));
   if (wa > 0) { g.strokeStyle = `rgba(255,200,61,${wa})`; g.lineWidth = 4; g.strokeRect(vx + hw - 26, top + 300, 26, 160); }
   g.restore();
+  // настоящий корпус рядом с рисунком (кроме момента наезда на стенку)
+  photoCard(g, IMG.ves, 1520, 520, 560, 380, eo(seg(lt, .6, 1.1)) * (1 - seg(lt, t(12) - .5, t(12) - .2)), 'настоящий корпус ВВЭР');
   // размер по высоте
   const ha = eo(seg(lt, .3, .9)) * (1 - seg(lt, t(12) - .3, t(12)));
   if (ha > 0) { g.save(); g.globalAlpha = ha; g.strokeStyle = C.y; g.lineWidth = 4;

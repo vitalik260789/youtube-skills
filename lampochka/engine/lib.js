@@ -93,6 +93,7 @@ function draw(t, act) {
     top = s;
   });
   resetCtx(ctx);
+  drawInserts(t);
   // подписи источников на экран не выводятся (пользователь просил убрать); авторы — в описании ролика
   if (window.SHOW_CREDITS) for (const s of act) if (s.credit) {
     const lt = t - s.t0;
@@ -272,3 +273,34 @@ function blueprint(g, lt, o = {}) {
 (() => { const P = CanvasRenderingContext2D.prototype, A = P.arc, E = P.ellipse;
   P.arc = function (x, y, r, ...a) { return A.call(this, x, y, Math.max(0, r), ...a); };
   P.ellipse = function (x, y, rx, ry, ...a) { return E.call(this, x, y, Math.max(0, rx), Math.max(0, ry), ...a); }; })();
+
+// Вставки живых фото поверх таймлайна блока (сцены под ними идут своим чередом).
+// SEG.inserts: { t0, t1, src, cam?, opt?, cap?, labels?, card?: [x, y, w, h], cardCap? }
+function drawInserts(t) {
+  for (const ins of (window.SEG.inserts || [])) {
+    const lt = t - ins.t0, d = ins.t1 - ins.t0; if (lt < 0 || lt > d) continue;
+    const a = Math.min(clamp(lt / .35), clamp((d - lt) / .35));
+    if (ins.grid) { drawGrid(lt, d, a, ins); continue; }
+    if (ins.card) { const [x, y, w, h] = ins.card; resetCtx(ctx); photoCard(ctx, IMG[ins.src], x, y, w, h, a, ins.cardCap); continue; }
+    const s = Object.assign({ d, trans: .35, cam: { from: [1.0, .5, .5, 0], to: [1.15, .5, .45, 0] } }, ins);
+    resetCtx(bctx); bctx.fillStyle = C.bg; bctx.fillRect(0, 0, W, H);
+    SCENES.photo(bctx, lt, s);
+    if (ins.cap) caption(bctx, ins.cap, lt, .3, d + 1);
+    resetCtx(ctx); ctx.globalAlpha = ss(a); ctx.drawImage(buf, 0, 0); ctx.globalAlpha = 1;
+  }
+}
+
+// Коллаж 2×2 из живых фото (каждое кадрируется по центру, появляются по очереди)
+function drawGrid(lt, d, a, ins) {
+  resetCtx(bctx); bctx.fillStyle = '#050b17'; bctx.fillRect(0, 0, W, H);
+  const gap = 14, cw = (W - gap * 3) / 2, ch = (H - gap * 3) / 2;
+  ins.grid.forEach(([src, cap], i) => {
+    const im = IMG[src]; if (!im) return; const x = gap + (i % 2) * (cw + gap), y = gap + Math.floor(i / 2) * (ch + gap);
+    const ia = eo(seg(lt, i * (ins.step || .5), i * (ins.step || .5) + .4)); if (ia <= 0) return;
+    const z = 1.04 + .06 * clamp(lt / d), sc = Math.max(cw / im.width, ch / im.height) * z;
+    bctx.save(); bctx.globalAlpha = ia; bctx.beginPath(); bctx.rect(x, y, cw, ch); bctx.clip();
+    bctx.drawImage(im, x + cw / 2 - im.width * sc / 2, y + ch / 2 - im.height * sc / 2, im.width * sc, im.height * sc); bctx.restore();
+    if (cap) badge(bctx, cap, x + cw / 2, y + ch - 50, ia, { size: 34, bg: 'rgba(4,10,22,.85)', color: '#fff' });
+  });
+  resetCtx(ctx); ctx.globalAlpha = ss(a); ctx.drawImage(buf, 0, 0); ctx.globalAlpha = 1;
+}

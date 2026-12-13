@@ -32,7 +32,6 @@ function mapScene(g, lt, s) {
   kinetic(g, 'ВВЭР-1200', W / 2, 120, lt, .1, T[3] - .2, { size: 80, align: 'center', color: C.g, spacing: 5 });
   txt(g, 'работают', 140, 960, { size: 38, color: C.g, alpha: eo(seg(lt, T[1], T[1] + .4)) * (1 - seg(lt, T[3] - .4, T[3])) });
   txt(g, 'строятся за границей', 140, 1020, { size: 38, color: C.y, alpha: eo(seg(lt, T[2], T[2] + .4)) * (1 - seg(lt, T[3] - .4, T[3])) });
-  photoCard(g, IMG.akk, 1560, 760, 440, 290, eo(seg(lt, T[2] + 1.2, T[2] + 1.7)) * (1 - seg(lt, T[3] - .4, T[3])), 'Аккую, Турция — стройка');
   kinetic(g, 'У ДРУГИХ СТРАН — СВОИ ФЛАГМАНЫ', W / 2, 110, lt, T[3], T[10] - .3, { size: 60, align: 'center', color: C.y, spacing: 3 });
   badge(g, 'опоздание больше 10 лет', 420, 960, eo(seg(lt, T[6] + 1.2, T[6] + 1.6)) * (1 - seg(lt, T[7] - .3, T[7])), { size: 40, bg: C.r, color: '#fff' });
   photoCard(g, IMG.flam, 1540, 780, 460, 260, eo(seg(lt, T[6] + .6, T[6] + 1.1)) * (1 - seg(lt, T[7] - .3, T[7])), 'Фламанвиль, Франция');
@@ -50,7 +49,7 @@ function mapScene(g, lt, s) {
     txt(g, 'без людей и без электричества', W / 2, 840, { size: 50, align: 'center', alpha: eo(seg(lt, T[14], T[14] + .4)) }); }
 }
 window.SEG = {
-  img: { akk: 'assets/img/akkuyu.jpg', flam: 'assets/img/flamanville.jpg' },
+  img: { akk: 'assets/img/akkuyu.jpg', flam: 'assets/img/flamanville.jpg', dab: 'assets/img/eldabaa.jpg', rup: 'assets/img/rooppur.jpg', bel: 'assets/img/belaes.jpg', paks: 'assets/img/paks2.jpg' },
   shots: [{ t0: 0, type: 'custom', trans: 0, fn: mapScene }],
 };
 })();

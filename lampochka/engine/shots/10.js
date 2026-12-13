@@ -75,7 +75,7 @@ function dieselScene(g, lt, s) {
   if (dz > 0) tag(g, c, PL.diesel[0], PL.diesel[1] - 40, 'резервные дизель-генераторы', lt, t(12), s.d + 1, { dx: -120, dy: -260, color: C.g });
 }
 window.SEG = {
-  img: { fuku: 'assets/img/fukushima_dg.jpg' },
+  img: { fuku: 'assets/img/fuku_workers.jpg' },
   shots: [
     { t0: 0, type: 'custom', trans: 0, fn: gridScene },
     { t0: T[6] - .1, type: 'custom', trans: .35, fn: ownScene },

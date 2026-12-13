@@ -33,10 +33,10 @@ function heightScene(g, lt, s) {
     badge(g, 'самая высокая в России', 1600, 330, eo(seg(lt, t(5) + 1.4, t(5) + 1.9)), { size: 40 }); }
 }
 window.SEG = {
-  img: { ct: 'assets/img/nvaes_both.jpg', doel: 'assets/img/doel_sunset.jpg' },
+  img: { ct: 'assets/img/ct_close.jpg', doel: 'assets/img/doel_sunset.jpg' },
   shots: [
     { t0: 0, type: 'custom', trans: 0, fn: condScene },
-    { t0: T[3] - .1, type: 'photo', src: 'ct', trans: .35, cam: { from: [1.0, .5, .6, 0], to: [1.2, .5, .35, 0] },
+    { t0: T[3] - .1, type: 'photo', src: 'ct', trans: .35, cam: { from: [1.0, .5, .55, 0], to: [1.15, .5, .45, 0] },
       fx: (g, lt, s) => caption(g, 'градирня — «символ» атомной станции', lt, .4, s.d + 1) },
     { t0: T[4] - .1, type: 'custom', trans: .35, fn: heightScene },
     { t0: T[6] - .1, type: 'photo', src: 'doel', trans: .35, cam: { from: [1.05, .62, .3, 0], to: [1.35, .66, .25, 0] },

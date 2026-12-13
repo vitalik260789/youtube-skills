@@ -66,7 +66,8 @@ function audioDur(f) {
   if (fail) { console.log('FAIL', fail); process.exit(1); }
   if (process.argv.includes('--shots')) { // доля фото: типы и начала планов
     const sh = await page.evaluate(() => window.SEG.shots.map(s => ({ t0: s.t0, type: s.type, src: s.src || '' })));
-    console.log('SHOTS ' + JSON.stringify({ dur, sh })); await browser.close(); srv.close(); process.exit(0); }
+    const ins = await page.evaluate(() => (window.SEG.inserts || []).map(i => ({ t0: i.t0, t1: i.t1, card: !!i.card })));
+    console.log('SHOTS ' + JSON.stringify({ dur, sh, ins })); await browser.close(); srv.close(); process.exit(0); }
 
   if (stills) {
     const dir = path.join(ROOT, 'render', 'stills');
