@@ -24,7 +24,7 @@ function startScene(g, lt, s) {
     g.strokeStyle = active ? C.y : 'rgba(150,175,210,.4)'; g.lineWidth = 3; g.stroke(); ltxt(g, name, 0, 2, name.length > 16 ? 30 : 36, active ? C.y : C.ink); g.restore();
     if (i < stages.length - 1 && lt > (stages[i + 1][1])) arrow(g, x + 172, 170, x + 192, 170, 1, 'rgba(200,215,235,.8)', 4); });
   // график мощности (лог. шкала по-простому: 0..100 %)
-  const gx = 200, gy = 960, gw = 1520, gh = 560;
+  const gx = 200, gy = 870, gw = 1520, gh = 500;
   const ga = eo(seg(lt, t(4) - .3, t(4) + .3)); if (ga <= 0) { // загрузка топлива: кассеты опускаются
     const R = rng(4); for (let i = 0; i < 9; i++) { const p = eio(seg(lt, .2 + i * .15, .8 + i * .15)); g.save(); g.translate(560 + i * 100, lerp(300, 720, p)); g.fillStyle = '#9aa9bd';
       g.beginPath(); for (let k = 0; k < 6; k++) { const an = k * Math.PI / 3; g.lineTo(Math.cos(an) * 40, Math.sin(an) * 40); } g.closePath(); g.fill(); g.fillStyle = '#ff8a3d'; g.fillRect(-10, -10, 20, 20); g.restore(); }

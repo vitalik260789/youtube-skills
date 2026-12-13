@@ -105,9 +105,10 @@ function twoSetsScene(g, lt) {
   const col = (x, title, sub, items, t0, c) => { const a = eo(seg(lt, t0, t0 + .4)); if (a <= 0) return;
     g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(12,28,54,.94)'; rrect(g, x - 380, 250, 760, 700, 26); g.fill(); g.strokeStyle = c; g.lineWidth = 4; g.stroke(); g.restore();
     txt(g, title, x, 340, { size: 64, align: 'center', color: c, alpha: a });
-    items.forEach((w, i) => txt(g, '• ' + w, x - 300, 470 + i * 90, { size: 44, alpha: eo(seg(lt, t0 + .6 + i * .5, t0 + 1 + i * .5)) }));
+    items.forEach((w, i) => { const [nm, need] = Array.isArray(w) ? w : [w]; const ia = eo(seg(lt, t0 + .6 + i * .5, t0 + 1 + i * .5));
+      txt(g, '• ' + nm, x - 300, 470 + i * 90, { size: 44, alpha: ia }); if (need) txt(g, need, x + 330, 470 + i * 90, { size: 36, align: 'right', color: C.o, alpha: ia }); });
     if (sub) badge(g, sub, x, 860, eo(seg(lt, t(28), t(28) + .4)), { size: 40, bg: C.g, color: '#062a14' }); };
-  col(520, 'АКТИВНЫЙ', null, ['насосы', 'дизели', 'независимые каналы'], t(26), C.b);
+  col(520, 'АКТИВНЫЙ', null, [['насосы', 'нужен ток'], ['дизели', 'нужен ток'], ['операторы', 'нужен человек']], t(26), C.b);
   col(1400, 'ПАССИВНЫЙ', 'ни тока, ни оператора', ['гидроёмкости', 'пассивный отвод тепла', 'рекомбинаторы водорода'], t(27), C.g);
 }
 function haScene(g, lt) {

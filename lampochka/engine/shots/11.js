@@ -41,7 +41,7 @@ window.SEG = {
     { t0: T[4] - .1, type: 'custom', trans: .35, fn: heightScene },
     { t0: T[6] - .1, type: 'photo', src: 'doel', trans: .35, cam: { from: [1.05, .62, .3, 0], to: [1.35, .66, .25, 0] },
       fx: (g, lt, s, P) => { const t = i => T[i] - T[6];
-        const [x, y] = P(.6, .12); label(g, x, y, 'водяной пар', lt, t(7), s.d + 1, { dx: 160, dy: 90, size: 44 });
+        label(g, 640, 420, 'водяной пар', lt, t(7), s.d + 1, { dx: 420, dy: -150, size: 44 });
         ['дым', 'радиация'].forEach((w, i) => { const tt = t(8) + i * .9, a = eo(seg(lt, tt, tt + .4)); if (a <= 0) return; const bx = 360, by = 760 + i * 140;
           g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(4,10,22,.75)'; rrect(g, bx - 170, by - 70, 340, 100, 16); g.fill(); g.restore();
           txt(g, w, bx, by, { size: 60, align: 'center', alpha: a }); strike(g, bx - 140, by - 20, bx + 140, by - 20, a); });

@@ -67,7 +67,7 @@ function passiveScene(g, lt, s) {
   passiveOverlay(g, lt, { ha: eo(seg(lt, t(22), t(22) + .5)), haFlow: seg(lt, t(22) + .8, t(22) + 1), spot: eo(seg(lt, t(23), t(23) + .5)), h2: eo(seg(lt, t(24), t(24) + .5)) });
   g.restore();
   kinetic(g, 'ЧТО РАБОТАЕТ?', W / 2, 110, lt, .05, undefined, { size: 70, align: 'center', color: C.y, spacing: 4 });
-  tag(g, c, 305, 860, 'гидроёмкости: вода с бором', lt, t(22) + .3, s.d + 1, { dx: -60, dy: 260, color: '#7cc4ff' });
+  tag(g, c, 305, 860, 'гидроёмкости: вода с бором', lt, t(22) + .3, s.d + 1, { dx: -300, dy: 120, color: '#7cc4ff' });
   tag(g, c, 660, 123, 'пассивный отвод тепла', lt, t(23) + .3, s.d + 1, { dx: 300, dy: 40, color: C.o });
   tag(g, c, 980, 560, 'рекомбинаторы водорода', lt, t(24) + .3, s.d + 1, { dx: 240, dy: 120, color: C.g });
   const na = eo(seg(lt, t(25), t(25) + .4)); if (na > 0) { g.fillStyle = `rgba(4,10,22,${.55 * na})`; g.fillRect(0, 0, W, H);

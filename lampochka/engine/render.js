@@ -64,6 +64,9 @@ function audioDur(f) {
   await page.waitForFunction('window.READY === true || window.FAIL', null, { timeout: 120000 });
   const fail = await page.evaluate('window.FAIL');
   if (fail) { console.log('FAIL', fail); process.exit(1); }
+  if (process.argv.includes('--shots')) { // доля фото: типы и начала планов
+    const sh = await page.evaluate(() => window.SEG.shots.map(s => ({ t0: s.t0, type: s.type, src: s.src || '' })));
+    console.log('SHOTS ' + JSON.stringify({ dur, sh })); await browser.close(); srv.close(); process.exit(0); }
 
   if (stills) {
     const dir = path.join(ROOT, 'render', 'stills');

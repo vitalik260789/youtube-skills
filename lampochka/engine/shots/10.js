@@ -33,11 +33,11 @@ function gridScene(g, lt, s) {
   // зачем? провода с потерями
   const wa = eo(seg(lt, t(2), t(2) + .4)) * (1 - seg(lt, t(4) - .3, t(4) + .1));
   if (wa > 0) { g.save(); g.globalAlpha = wa;
-    g.fillStyle = 'rgba(4,10,22,.75)'; rrect(g, 360, 700, 1200, 320, 24); g.fill();
+    g.fillStyle = 'rgba(4,10,22,.75)'; rrect(g, 260, 700, 1400, 320, 24); g.fill();
     kinetic(g, 'ЗАЧЕМ?', W / 2, 780, lt, t(2), t(4), { size: 64, align: 'center', color: C.y });
-    const hot = (yy, w, col, lab, heat) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(460, yy); g.lineTo(1100, yy); g.stroke();
-      if (heat) for (let k = 0; k < 6; k++) glow(g, 520 + k * 110, yy, 50, `rgba(255,90,40,${.5 + .3 * Math.sin(lt * 6 + k)})`);
-      txt(g, lab, 1140, yy + 14, { size: 34, color: col }); };
+    const hot = (yy, w, col, lab, heat) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(340, yy); g.lineTo(900, yy); g.stroke();
+      if (heat) for (let k = 0; k < 6; k++) glow(g, 390 + k * 100, yy, 50, `rgba(255,90,40,${.5 + .3 * Math.sin(lt * 6 + k)})`);
+      txt(g, lab, 940, yy + 14, { size: 34, color: col }); };
     if (lt > t(3)) { hot(860, 18, C.o, 'низкое напряжение — греется', true); hot(950, 8, '#7cc4ff', 'высокое — потерь меньше', false); }
     g.restore(); }
 }
