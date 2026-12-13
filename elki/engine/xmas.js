@@ -69,7 +69,7 @@ function treeField(g, x, y, w, h, cols, rows, p, lt, o = {}) {
     if (o.dots) { // очень мелко — просто огоньки-точки
       const col = XC[i % XC.length]; const px = x + c * cw + cw / 2, py = y + r * ch + ch / 2;
       g.fillStyle = on > 0 ? col : 'rgba(120,150,190,.18)'; g.globalAlpha = on > 0 ? .4 + .6 * on : 1;
-      if (on > 0) glow(g, px, py, cw * 1.6, hexa(col, .35 * on));
+      if (on > 0) glow(g, px, py, cw * .9, hexa(col, .35 * on));
       g.beginPath(); g.arc(px, py, Math.max(1.2, cw * .22), 0, 7); g.fill(); g.globalAlpha = 1; continue;
     }
     tree(g, x + c * cw + cw / 2, y + (r + 1) * ch, sh, on, lt, { lights: o.lights || 16, kind: o.kind, seed: i });

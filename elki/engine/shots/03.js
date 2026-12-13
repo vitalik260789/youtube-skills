@@ -3,12 +3,16 @@
 const T = TS['03'];
 const r = (i, b) => T[i] - T[b];
 function hero(g, lt, s) {
-  photoBg(g, 'unit', lt, s.d + 1, { from: [1.02, .5, .5, 0], to: [1.2, .5, .45, 0] }, {});
-  const a1 = eo(seg(lt, r(1, 0), r(1, 0) + .5)) * (1 - seg(lt, r(3, 0) - .3, r(3, 0)));
-  badge(g, '1 энергоблок · реактор ВВЭР-1200', W / 2, 130, a1, { size: 48, bg: 'rgba(4,10,22,.85)', color: '#fff' });
-  const a2 = eo(seg(lt, r(3, 0), r(3, 0) + .5));
-  badge(g, 'Нововоронежская станция · пуск в 2016', W / 2, 130, a2, { size: 48, bg: 'rgba(4,10,22,.85)', color: '#fff' });
-  const a3 = back(seg(lt, r(4, 0), r(4, 0) + .5)); if (a3 > 0) badge(g, '10 лет!', W - 300, H - 170, a3, { size: 72 });
+  photoBg(g, 'unit', lt, s.d + 1, { from: [1.0, .7, .5, 0], to: [1.18, .74, .5, 0] }, {});
+  const a1 = eo(seg(lt, r(1, 0), r(1, 0) + .5));
+  badge(g, 'энергоблоки с реактором ВВЭР-1200', W / 2, 130, a1, { size: 48, bg: 'rgba(4,10,22,.85)', color: '#fff' });
+  snow(g, lt, .5);
+}
+function first(g, lt, s) {
+  blueprint(g, lt, { glow: '#13305a', vx: 0, vy: 0 });
+  card(g, W / 2, 470, 1200, 380, eo(seg(lt, 0, .5)), {}, g2 => { ltxt(g2, 'первый такой блок', 0, -110, 48, C.dim, 500);
+    ltxt(g2, 'Нововоронежская станция', 0, -20, 76, '#fff', 700); ltxt(g2, 'пуск в 2016 году', 0, 80, 60, C.y, 700); });
+  const a3 = back(seg(lt, r(4, 3), r(4, 3) + .5)); if (a3 > 0) badge(g, 'этим летом — 10 лет!', W / 2, 820, a3, { size: 64 });
 }
 function power(g, lt, s) {
   blueprint(g, lt, { glow: '#13305a', vx: 0, vy: 0 });
@@ -33,8 +37,9 @@ function power(g, lt, s) {
   const st = back(seg(lt, r(12, 5), r(12, 5) + .5));
   if (st > 0) { g.save(); g.translate(cx, cy + 300); g.rotate(-.05); badge(g, 'считаем с этой цифрой', 0, 0, st, { size: 46 }); g.restore(); }
 }
-window.SEG = { img: { unit: 'assets/img/nvaes6.jpg' }, shots: [
+window.SEG = { img: { unit: 'assets/img/laes_winter.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: hero },
+  { t0: T[3], type: 'custom', trans: .35, fn: first },
   { t0: T[5], type: 'custom', trans: .35, fn: power },
 ] };
 })();

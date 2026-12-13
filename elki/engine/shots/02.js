@@ -74,5 +74,5 @@ window.SEG = { img: { prev: 'assets/img/prev_video.jpg', lep: 'assets/img/lep.jp
   { t0: T[10], type: 'custom', trans: .35, fn: prevVideo },
   { t0: T[12], type: 'custom', trans: .35, fn: todayScene },
   { t0: T[14], type: 'custom', trans: .35, fn: gameScene },
-], inserts: [] };
+], inserts: [{ t0: T[6], t1: Math.max(T[7], T[6] + 3.2), src: 'lep', cam: { from: [1.0, .5, .5, 0], to: [1.12, .5, .45, 0] } }] };
 })();

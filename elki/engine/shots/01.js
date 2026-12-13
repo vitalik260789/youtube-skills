@@ -33,7 +33,7 @@ function planet(g, lt, s) {
   kinetic(g, 'ЁЛКА КАЖДОМУ ЧЕЛОВЕКУ', W / 2, 150, lt, .2, undefined, { size: 80, align: 'center', color: '#fff', spacing: 4 });
   kinetic(g, 'НА ПЛАНЕТЕ?', W / 2, 1000, lt, .8, undefined, { size: 80, align: 'center', color: C.y, spacing: 4 });
 }
-window.SEG = { img: { laes: 'assets/img/laes2_01.jpg' }, shots: [
+window.SEG = { img: { laes: 'assets/img/npp_night.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: 0, fn: hook },
   { t0: T[4], type: 'custom', trans: .3, fn: honest },
   { t0: T[6], type: 'custom', trans: .3, fn: planet },
