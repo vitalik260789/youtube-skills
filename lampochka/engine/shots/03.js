@@ -45,12 +45,12 @@ function gensScene(g, lt, s) {
   if (st > 0) { g.save(); g.globalAlpha = st; g.fillStyle = 'rgba(6,14,28,.9)'; rrect(g, 760, 110, 580, 100, 16); g.fill(); g.strokeStyle = C.y; g.lineWidth = 2; g.stroke();
     g.font = font(40, 600); g.fillStyle = C.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('большинство работающих сегодня', 1050, 160); g.restore(); }
   // активные системы: насосы, дизели, люди
-  const act = [['насосы', 17.4], ['дизели', 22.4], ['операторы', 23.7]];
-  act.forEach(([n, t], i) => { const a = back(seg(lt, t, t + .45)) * (1 - ss(seg(lt, 26.4, 27.2)));
+  const act = [['насосы', 17.4, 'нужен ток'], ['дизели', 22.4, 'нужен ток'], ['операторы', 23.7, 'нужен человек']];
+  act.forEach(([n, t, need], i) => { const a = back(seg(lt, t, t + .45)) * (1 - ss(seg(lt, 26.4, 27.2)));
     if (a <= 0) return; const x = 760 + i * 290, y = 430;
     g.save(); g.translate(x, y); g.scale(a, a); g.fillStyle = 'rgba(16,36,70,.95)'; rrect(g, -125, -60, 250, 120, 16); g.fill(); g.strokeStyle = C.b; g.lineWidth = 3; g.stroke();
     g.font = font(36, 700); g.fillStyle = C.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 0, 0);
-    g.font = font(22, 600); g.fillStyle = C.b; g.fillText('нужен ток', 0, 40); g.restore(); });
+    g.font = font(22, 600); g.fillStyle = C.b; g.fillText(need, 0, 40); g.restore(); });
   txt(g, 'АКТИВНАЯ безопасность', 1050, 300, { size: 40, align: 'center', color: C.b, alpha: eo(seg(lt, 17.4, 17.9)) * (1 - ss(seg(lt, 26.4, 27.2))) });
   // Чернобыль 1986
   const ch = back(seg(lt, 25.1, 25.6));
