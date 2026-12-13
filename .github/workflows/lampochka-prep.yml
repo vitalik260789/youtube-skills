@@ -6,6 +6,7 @@ on:
     inputs:
       blocks: { description: "Блоки для таймингов", default: "07 08 09 10 11 12 13 14 15 16 17 18" }
       images: { description: "Качать кандидатов картинок (yes/no)", default: "yes" }
+      list: { description: "Список запросов", default: "tools/wanted.tsv" }
   push:
     branches: ["claude/**"]
     paths: ["lampochka/cloud/prep.txt"]
@@ -18,14 +19,22 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper numpy
       - working-directory: lampochka
         run: python3 tools/words.py ${{ inputs.blocks || '07 08 09 10 11 12 13 14 15 16 17 18' }}
-      - uses: actions/upload-artifact@v4
-        with: { name: words, path: "lampochka/voice/align/*_words.json" }
+      - name: Publish (release asset)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd lampochka/voice/align && zip -q /tmp/words.zip *_words.json
+          gh release create "prep-words-${{ github.run_id }}" /tmp/words.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "prep words" --notes "служебное"
+
   images:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.images == 'yes' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - working-directory: lampochka
-        run: python3 tools/fetch_candidates.py tools/wanted.tsv
-      - uses: actions/upload-artifact@v4
-        with: { name: cand, path: lampochka/assets/cand }
+      - name: Fetch candidates (только если в prep.txt есть слово images, или запуск вручную)
+        working-directory: lampochka
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "${{ inputs.images }}" != "yes" ] && ! grep -q images cloud/prep.txt; then echo skip; exit 0; fi
+          python3 tools/fetch_candidates.py ${{ inputs.list || 'tools/wanted.tsv' }}
+          cd assets/cand && zip -q /tmp/cand.zip * && cd -
+          gh release create "prep-cand-${{ github.run_id }}" /tmp/cand.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "prep cand" --notes "служебное"
+
