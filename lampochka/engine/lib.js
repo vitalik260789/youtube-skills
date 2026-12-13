@@ -65,6 +65,7 @@ function activeShots(t) {
 }
 
 window.frameAt = async function (t, mime) {
+  t = warpT(t);
   const act = activeShots(t);
   for (const s of act) if (s.type === 'video' && VID[s.src]) {
     const lt = t - s.t0;
@@ -310,4 +311,12 @@ function drawGrid(lt, d, a, ins) {
     if (cap) badge(bctx, cap, x + cw / 2, y + ch - 50, ia, { size: 34, bg: 'rgba(4,10,22,.85)', color: '#fff' });
   });
   resetCtx(ctx); ctx.globalAlpha = ss(a); ctx.drawImage(buf, 0, 0); ctx.globalAlpha = 1;
+}
+
+// Подгонка старой анимации под новую озвучку: WARP[блок] = [[новое_t, старое_t], ...] (tools/warp_js.py)
+function warpT(t) {
+  const seg = new URLSearchParams(location.search).get('seg'); const m = (window.WARP || {})[seg]; if (!m || !m.length) return t;
+  if (t <= m[0][0]) return m[0][1] + (t - m[0][0]);
+  for (let i = 1; i < m.length; i++) if (t <= m[i][0]) { const [a0, b0] = m[i - 1], [a1, b1] = m[i]; return b0 + (t - a0) * (b1 - b0) / Math.max(1e-6, a1 - a0); }
+  const [a, b] = m[m.length - 1]; return b + (t - a);
 }
