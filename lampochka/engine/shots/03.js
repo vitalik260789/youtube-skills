@@ -135,8 +135,9 @@ window.SEG = {
   ],
 };
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"obninsk1": "assets/img/obninsk1.jpg", "balakovo": "assets/img/balakovo.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"obninsk1": "assets/img/obninsk1.jpg", "balakovo": "assets/img/balakovo.jpg", "ctrl_1968": "assets/img/ctrl_1968.jpg"});
 window.SEG.inserts = [
-  { t0: 3.9, t1: 12.0, src: "obninsk1", cap: "Обнинская АЭС, 1954 — первая в мире" },
-  { t0: 20.1, t1: 27.0, src: "balakovo", cap: "Балаковская АЭС — серийные ВВЭР-1000" }
+  { t0: 3.9, t1: 14.4, src: "obninsk1", cap: "Обнинская АЭС, 1954 — первая в мире" },
+  { t0: 20.1, t1: 27.0, src: "balakovo", cap: "Балаковская АЭС — серийные ВВЭР-1000" },
+  { t0: 36.1, t1: 39.4, src: "ctrl_1968", cap: "всё держалось на технике и людях" }
 ];

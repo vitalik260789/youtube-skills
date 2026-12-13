@@ -153,7 +153,9 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"laes2_build": "assets/img/laes2_build.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"kalinin_vver1000": "assets/img/kalinin_vver1000.jpg", "nvaes_both": "assets/img/nvaes_both.jpg", "laes2_build": "assets/img/laes2_build.jpg"});
 window.SEG.inserts = [
+  { t0: TS['07'][9], t1: TS['07'][10], src: "kalinin_vver1000", mix: true },
+  { t0: TS['07'][17], t1: TS['07'][18], src: "nvaes_both", mix: true },
   { t0: TS['07'][19] + 0.1, t1: TS['07'][21] + 3, src: "laes2_build", cap: "защитная оболочка — вода остаётся внутри" }
 ];

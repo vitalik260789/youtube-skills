@@ -54,11 +54,12 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"belaes": "assets/img/belaes.jpg", "taishan": "assets/img/taishan.jpg", "olkiluoto": "assets/img/olkiluoto.jpg", "vogtle": "assets/img/vogtle.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"belaes": "assets/img/belaes.jpg", "taishan": "assets/img/taishan.jpg", "olkiluoto": "assets/img/olkiluoto.jpg", "vogtle": "assets/img/vogtle.jpg", "laes2_04": "assets/img/laes2_04.jpg"});
 window.SEG.inserts = [
   { t0: TS['15'][1] + 0.8, t1: TS['15'][2], src: "belaes", card: [1500, 760, 460, 300], cardCap: "Белорусская АЭС — уже работает" },
   { t0: TS['15'][2] + 0.3, t1: TS['15'][3] + 0.3, grid: [["akk", "Аккую, Турция"], ["dab", "Эль-Дабаа, Египет"], ["rup", "Руппур, Бангладеш"], ["paks", "Пакш, Венгрия"]] },
   { t0: TS['15'][4] + 0.1, t1: TS['15'][5] + 0.1, src: "taishan", cap: "Тайшань, Китай — EPR" },
   { t0: TS['15'][6] + 0.1, t1: TS['15'][6] + 2.4, src: "olkiluoto", cap: "Олкилуото, Финляндия" },
-  { t0: TS['15'][7] + 0.1, t1: TS['15'][8] + -0.1, src: "vogtle", cap: "Вогтль, США — AP1000" }
+  { t0: TS['15'][7] + 0.1, t1: TS['15'][8] + -0.1, src: "vogtle", cap: "Вогтль, США — AP1000", cam: {"from": [1.0, 0.5, 0.82, 0], "to": [1.1, 0.5, 0.8, 0]} },
+  { t0: TS['15'][10], t1: TS['15'][14] + 4, src: "laes2_04", mix: true }
 ];

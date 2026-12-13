@@ -207,8 +207,13 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"balakovo_air": "assets/img/balakovo_air.jpg", "nvaes2_units12": "assets/img/nvaes2_units12.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"laes2_build": "assets/img/laes2_build.jpg", "nvaes_build1": "assets/img/nvaes_build1.jpg", "balakovo_air": "assets/img/balakovo_air.jpg", "refuel_blue": "assets/img/refuel_blue.jpg", "nvaes2_units12": "assets/img/nvaes2_units12.jpg", "nvaes_build2": "assets/img/nvaes_build2.jpg"});
 window.SEG.inserts = [
-  { t0: TS['14'][0] + 0.1, t1: TS['14'][2], src: "balakovo_air" },
-  { t0: TS['14'][8], t1: TS['14'][9], src: "nvaes2_units12", cap: "двойная оболочка ВВЭР-1200" }
+  { t0: TS['14'][25], t1: TS['14'][26], src: "laes2_build", mix: true },
+  { t0: TS['14'][37], t1: TS['14'][38], src: "nvaes_build1", mix: true },
+  { t0: TS['14'][0] + 0.1, t1: TS['14'][2], src: "balakovo_air", mix: true },
+  { t0: TS['14'][20], t1: TS['14'][21], src: "refuel_blue", mix: true },
+  { t0: TS['14'][7] + 0.1, t1: TS['14'][8], src: "nvaes_build1", cap: "так строят защитную оболочку" },
+  { t0: TS['14'][8], t1: TS['14'][9], src: "nvaes2_units12", cap: "двойная оболочка ВВЭР-1200" },
+  { t0: TS['14'][9] + 0.1, t1: TS['14'][11], src: "nvaes_build2", cap: "внутренняя и внешняя оболочки" }
 ];

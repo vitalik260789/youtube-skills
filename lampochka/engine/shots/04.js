@@ -140,3 +140,9 @@ window.SEG = {
     { t0: 28.4, type: 'custom', trans: .35, fn: asmScene },
   ],
 };
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"uranium_ore": "assets/img/uranium_ore.jpg", "fuel_rods": "assets/img/fuel_rods.jpg"});
+window.SEG.inserts = [
+  { t0: 9.0, t1: 14.0, src: "uranium_ore", cap: "урановая руда и концентрат" },
+  { t0: 36.0, t1: 43.0, src: "fuel_rods", cap: "тепловыделяющие сборки" }
+];

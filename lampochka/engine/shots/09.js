@@ -76,7 +76,9 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"turbine_hall": "assets/img/turbine_hall.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"turbine_hall": "assets/img/turbine_hall.jpg", "ct_sunset": "assets/img/ct_sunset.jpg"});
 window.SEG.inserts = [
-  { t0: TS['09'][0] + 0.1, t1: TS['09'][2], src: "turbine_hall", cap: "машинный зал" }
+  { t0: TS['09'][0] + 0.1, t1: TS['09'][2], src: "turbine_hall", cap: "машинный зал" },
+  { t0: TS['09'][13] + 0.1, t1: TS['09'][15], src: "ct_sunset", cap: "лишнее тепло уходит в градирни" },
+  { t0: TS['09'][16] + -0.1, t1: TS['09'][16] + 3.5, src: "turbine_hall", mix: true }
 ];

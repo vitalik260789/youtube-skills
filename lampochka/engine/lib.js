@@ -285,6 +285,9 @@ function drawInserts(t) {
     const s = Object.assign({ d, trans: .35, cam: { from: [1.0, .5, .5, 0], to: [1.15, .5, .45, 0] } }, ins);
     resetCtx(bctx); bctx.fillStyle = C.bg; bctx.fillRect(0, 0, W, H);
     SCENES.photo(bctx, lt, s);
+    if (ins.mix) { // фото фоном под текстовой сценой: тёмный фон сцены заменяется фото, светлый текст остаётся
+      bctx.fillStyle = `rgba(2,6,14,${ins.mix === true ? .5 : ins.mix})`; bctx.fillRect(0, 0, W, H);
+      bctx.globalCompositeOperation = 'lighten'; bctx.drawImage(canvas, 0, 0); bctx.globalCompositeOperation = 'source-over'; }
     if (ins.cap) caption(bctx, ins.cap, lt, .3, d + 1);
     resetCtx(ctx); ctx.globalAlpha = ss(a); ctx.drawImage(buf, 0, 0); ctx.globalAlpha = 1;
   }
