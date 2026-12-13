@@ -1,0 +1,16 @@
+q_paks	3	Paksi Atomerőmű
+q_paks2	2	Paks atomerőmű
+q_sg	3	steam generator nuclear
+q_sg2	2	parogenerator
+q_turb	3	turbine hall power plant
+q_turb2	2	steam turbine generator hall
+q_lines	3	transmission line pylons sunset
+q_lines2	2	power lines landscape
+q_fa	3	fuel assembly
+q_fa2	2	fuel rods nuclear
+q_kursk	2	Kursk Nuclear Power Plant II
+q_taishan	2	Taishan Nuclear Power Plant
+q_rost	2	Rostov Nuclear Power Plant
+q_kalinin	2	Kalinin Nuclear Power Plant
+q_hl	2	Fuqing Nuclear Power Plant
+q_city	2	Novovoronezh

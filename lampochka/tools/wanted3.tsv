@@ -1,0 +1,39 @@
+p03_obn	2	Obninsk Nuclear Power Plant
+p03_gen2	3	Balakovo Nuclear Power Plant
+p04_centr	3	gas centrifuge uranium enrichment
+p04_fa	3	nuclear fuel assembly
+p04_fa2	2	VVER fuel assembly
+p05_refuel	3	refueling machine nuclear reactor
+p05_pool	3	spent fuel pool
+p05_cher	3	Cherenkov radiation reactor
+p06_hall	3	reactor hall nuclear power plant
+p06_core	3	research reactor pool core
+p06_rods	2	control rod drive mechanism
+p06_chnpp	3	Chernobyl Nuclear Power Plant
+p07_pump	3	main circulation pump nuclear
+p07_pzr	2	pressurizer nuclear reactor
+p07_ves	3	reactor pressure vessel transport
+p08_sg	3	steam generator nuclear power plant
+p08_sg2	3	steam generator replacement
+p09_turb	3	turbine hall nuclear
+p09_gen	3	turbogenerator power plant
+p10_trafo	3	power transformer substation
+p10_lines	3	high voltage power line pylons
+p10_diesel	3	diesel generator power plant
+p12_fuel	3	fresh nuclear fuel loading
+p12_ctrl	2	Novovoronezh control room
+p12_night	3	nuclear power plant at night
+p14_pell	2	uranium dioxide pellets
+p14_cont	3	containment building nuclear construction
+p14_laes	2	Leningrad Nuclear Power Plant II
+p14_acc	2	accumulator tank nuclear emergency core cooling
+p15_taishan	2	Taishan nuclear power station
+p15_olk	3	Olkiluoto Nuclear Power Plant
+p15_barakah	2	Barakah nuclear power plant
+p15_vogtle	2	Vogtle nuclear plant
+p15_hl	2	Hualong One
+p15_paks2	3	Paks II nuclear construction
+p16_bomb	2	nuclear test mushroom cloud
+p16_town	2	Novovoronezh city
+p17_diesel	2	mobile diesel generator
+p17_night	2	Leningrad nuclear power plant night

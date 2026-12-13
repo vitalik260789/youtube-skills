@@ -1,0 +1,40 @@
+# «Лампочка»: подготовка — тайминги слов озвучки и кандидаты картинок с Commons.
+# Запуск: изменить lampochka/cloud/prep.txt и запушить в рабочую ветку (или Run workflow).
+name: "Лампочка: подготовка"
+on:
+  workflow_dispatch:
+    inputs:
+      blocks: { description: "Блоки для таймингов", default: "07 08 09 10 11 12 13 14 15 16 17 18" }
+      images: { description: "Качать кандидатов картинок (yes/no)", default: "yes" }
+      list: { description: "Список запросов", default: "tools/wanted.tsv" }
+  push:
+    branches: ["claude/**"]
+    paths: ["lampochka/cloud/prep.txt"]
+permissions: { contents: write }
+jobs:
+  words:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper numpy
+      - working-directory: lampochka
+        run: python3 tools/words.py ${{ inputs.blocks || '07 08 09 10 11 12 13 14 15 16 17 18' }}
+      - name: Publish (release asset)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd lampochka/voice/align && zip -q /tmp/words.zip *_words.json
+          gh release create "prep-words-${{ github.run_id }}" /tmp/words.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "prep words" --notes "служебное"
+
+  images:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candidates (только если в prep.txt есть слово images, или запуск вручную)
+        working-directory: lampochka
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "${{ inputs.images }}" != "yes" ] && ! grep -q images cloud/prep.txt; then echo skip; exit 0; fi
+          python3 tools/fetch_candidates.py ${{ inputs.list || 'tools/wanted.tsv' }}
+          cd assets/cand && zip -q /tmp/cand.zip * && cd -
+          gh release create "prep-cand-${{ github.run_id }}" /tmp/cand.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "prep cand" --notes "служебное"
+

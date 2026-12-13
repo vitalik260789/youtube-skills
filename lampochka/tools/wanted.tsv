@@ -1,0 +1,28 @@
+k07_vessel	3	VVER reactor pressure vessel
+k07_pump	2	reactor coolant pump nuclear
+k08_sg	3	steam generator VVER horizontal
+k09_turb	3	turbine hall nuclear power plant Russia
+k09_turb2	2	steam turbine rotor nuclear
+k10_trafo	2	nuclear power plant transformer
+k10_lines	3	high voltage transmission line Russia
+k10_diesel	2	emergency diesel generator nuclear power plant
+k11_ct	3	Kursk Nuclear Power Plant II cooling tower
+k11_steam	2	cooling tower steam plume
+k12_fuel	2	nuclear fuel loading reactor core
+k13_ctrl	3	nuclear power plant main control room
+k13_sim	2	nuclear power plant simulator training
+k14_cont	2	VVER-1200 containment construction
+k14_catch	2	core catcher reactor
+k15_akkuyu	2	Akkuyu Nuclear Power Plant
+k15_rooppur	2	Rooppur Nuclear Power Plant
+k15_belarus	2	Belarusian Nuclear Power Plant Astravets
+k15_taishan	2	Taishan Nuclear Power Plant
+k15_olki	2	Olkiluoto 3
+k15_flam	2	Flamanville nuclear power plant
+k15_vogtle	2	Vogtle Electric Generating Plant units 3 4
+k15_barakah	2	Barakah nuclear power plant
+k15_paks	1	Paks Nuclear Power Plant
+k16_chern	2	Chernobyl Nuclear Power Plant sarcophagus
+k16_plane	2	airliner cruising altitude
+k18_sunset	3	nuclear power plant sunset cooling tower
+k18_night	2	nuclear power plant night lights

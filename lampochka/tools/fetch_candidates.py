@@ -1,0 +1,23 @@
+"""Ищет на Commons картинки по списку запросов и качает первые N кандидатов (для выбора).
+python3 tools/fetch_candidates.py tools/wanted.tsv  -> assets/cand/<key>_<i>.jpg + assets/cand/index.jsonl"""
+import json, pathlib, sys, time, urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from commons import search, UA, ROOT
+out = ROOT / "assets" / "cand"; out.mkdir(parents=True, exist_ok=True)
+idx = open(out / "index.jsonl", "a", encoding="utf-8")
+for line in open(sys.argv[1], encoding="utf-8"):
+    if not line.strip() or line.startswith("#"): continue
+    key, n, q = line.rstrip("\n").split("\t")
+    try:
+        res = [m for m in search(q, 12) if (m["mime"] or "") in ("image/jpeg", "image/png") and (m["w"] or 0) >= 1200][:int(n)]
+    except Exception as e:
+        print("search failed", key, e); continue
+    for i, m in enumerate(res):
+        dest = out / f"{key}_{i}.jpg"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(m["url"], headers=UA), timeout=180) as r: dest.write_bytes(r.read())
+        except Exception as e:
+            print("dl failed", key, i, e); continue
+        m["file"] = f"assets/cand/{dest.name}"; m["key"] = key; m["q"] = q
+        idx.write(json.dumps(m, ensure_ascii=False) + "\n"); idx.flush()
+        print(key, i, m["license"], m["title"]); time.sleep(1)
