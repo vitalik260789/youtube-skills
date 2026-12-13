@@ -27,7 +27,7 @@ function russia(g, lt, s) {
   const pa = eo(seg(lt, t(10), t(10) + .4)) * (1 - old);
   if (pa > 0) { g.save(); g.globalAlpha = pa; g.fillStyle = 'rgba(6,14,28,.9)'; rrect(g, 520, 670, 780, 420, 24); g.fill(); for (let i = 0; i < 4; i++) { person(g, 640 + i * 180, 1000, 150); if (i < 3) tree(g, 640 + i * 180, 830, 130, 1, lt, { lights: 12, seed: i }); }
     txt(g, 'ёлка у трёх из четырёх', 910, 1060, { size: 44, align: 'center', color: C.y }); g.restore(); }
-  if (old > 0) { badge(g, 'старые лампы: 1,1 млрд ÷ 80 ≈ 14 млн', W / 2, 140, old, { size: 50, bg: '#ffb347' });
+  if (old > 0) { badge(g, 'старые лампы: 1,1 млрд ÷ 80 ≈ 14 млн', 640, 140, old, { size: 50, bg: '#ffb347' });
     if (lt > t(16)) badge(g, 'разница в 8 раз — вот что значат светодиоды', W / 2, 1000, eo(seg(lt, t(16), t(16) + .4)), { size: 46, bg: 'rgba(40,60,90,.95)', color: '#fff' }); }
 }
 window.SEG = { img: {}, shots: [
