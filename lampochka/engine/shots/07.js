@@ -78,7 +78,7 @@ function vesselScene(g, lt, s) {
   if (wa > 0) { g.strokeStyle = `rgba(255,200,61,${wa})`; g.lineWidth = 4; g.strokeRect(vx + hw - 26, top + 300, 26, 160); }
   g.restore();
   // настоящий корпус рядом с рисунком (кроме момента наезда на стенку)
-  photoCard(g, IMG.ves, 1520, 520, 560, 380, eo(seg(lt, .6, 1.1)) * (1 - seg(lt, t(12) - .5, t(12) - .2)), 'настоящий корпус ВВЭР');
+  photoCard(g, IMG.ves, 1520, 520, 560, 380, eo(seg(lt, .6, 1.1)) * (1 - seg(lt, t(12) - .5, t(12) - .2)), 'корпус ВВЭР');
   // размер по высоте
   const ha = eo(seg(lt, .3, .9)) * (1 - seg(lt, t(12) - .3, t(12)));
   if (ha > 0) { g.save(); g.globalAlpha = ha; g.strokeStyle = C.y; g.lineWidth = 4;
@@ -153,9 +153,7 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"kalinin_vver1000": "assets/img/kalinin_vver1000.jpg", "nvaes_both": "assets/img/nvaes_both.jpg", "laes2_build": "assets/img/laes2_build.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"balakovo_air": "assets/img/balakovo_air.jpg"});
 window.SEG.inserts = [
-  { t0: TS['07'][9], t1: TS['07'][10], src: "kalinin_vver1000", mix: true },
-  { t0: TS['07'][17], t1: TS['07'][18], src: "nvaes_both", mix: true },
-  { t0: TS['07'][19] + 0.1, t1: TS['07'][21] + 3, src: "laes2_build", cap: "защитная оболочка — вода остаётся внутри" }
+  { t0: TS['07'][19] + 0.1, t1: TS['07'][21] + 3, src: "balakovo_air", cap: "вода первого контура остаётся внутри оболочки" }
 ];

@@ -107,10 +107,7 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"balakovo": "assets/img/balakovo.jpg", "rostov": "assets/img/rostov.jpg", "sg_real": "assets/img/sg_real.jpg", "kalinin_new": "assets/img/kalinin_new.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"sg_real": "assets/img/sg_real.jpg"});
 window.SEG.inserts = [
-  { t0: TS['08'][9], t1: TS['08'][10], src: "balakovo", mix: true },
-  { t0: TS['08'][13], t1: TS['08'][14], src: "rostov", mix: true },
-  { t0: TS['08'][2] + 0.1, t1: TS['08'][4] + 0.2, src: "sg_real", cap: "парогенератор" },
-  { t0: TS['08'][16], t1: TS['08'][16] + 4, src: "kalinin_new" }
+  { t0: TS['08'][2] + 0.1, t1: TS['08'][4] + 0.2, src: "sg_real", cap: "парогенератор", fit: true }
 ];

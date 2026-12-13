@@ -98,13 +98,7 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"bshu_ru": "assets/img/bshu_ru.jpg", "npp_night": "assets/img/npp_night.jpg", "laes2_01": "assets/img/laes2_01.jpg", "kola_vver440": "assets/img/kola_vver440.jpg", "beloyarsk2": "assets/img/beloyarsk2.jpg", "switchgear": "assets/img/switchgear.jpg", "mobile_diesel": "assets/img/mobile_diesel.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"mobile_diesel": "assets/img/mobile_diesel.jpg"});
 window.SEG.inserts = [
-  { t0: TS['17'][21], t1: TS['17'][22], src: "bshu_ru", mix: true },
-  { t0: TS['17'][5], t1: TS['17'][6], src: "npp_night", mix: true },
-  { t0: TS['17'][26], t1: TS['17'][29], src: "laes2_01", mix: true },
-  { t0: TS['17'][30], t1: TS['17'][30] + 4, src: "kola_vver440", mix: true },
-  { t0: TS['17'][0] + 0.1, t1: TS['17'][1], src: "beloyarsk2" },
-  { t0: TS['17'][1] + 0.1, t1: TS['17'][2] + 0.6, src: "switchgear" },
   { t0: TS['17'][29] + 0.1, t1: TS['17'][30], src: "mobile_diesel", cap: "передвижные дизель-генераторы" }
 ];

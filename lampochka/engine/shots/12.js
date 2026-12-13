@@ -66,10 +66,8 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"kalinin_new": "assets/img/kalinin_new.jpg", "bshu_ru": "assets/img/bshu_ru.jpg", "ctrl_modern": "assets/img/ctrl_modern.jpg", "lines2": "assets/img/lines2.jpg", "npp_night": "assets/img/npp_night.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"ctrl_modern": "assets/img/ctrl_modern.jpg", "lines2": "assets/img/lines2.jpg", "npp_night": "assets/img/npp_night.jpg"});
 window.SEG.inserts = [
-  { t0: TS['12'][0], t1: TS['12'][2], src: "kalinin_new", mix: true },
-  { t0: TS['12'][10] + 0.1, t1: TS['12'][11], src: "bshu_ru", cap: "энергетический пуск" },
   { t0: TS['12'][9] + 0.1, t1: TS['12'][10], src: "ctrl_modern", cap: "физики проверяют зону" },
   { t0: TS['12'][11] + 0.1, t1: TS['12'][12], src: "lines2", cap: "первые мегаватты — в сеть" },
   { t0: TS['12'][15] + 0.3, t1: TS['12'][16] + 4, src: "npp_night", cap: "круглые сутки, десятилетиями" }

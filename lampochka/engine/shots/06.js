@@ -206,9 +206,8 @@ window.SEG = {
   ],
 };
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"obninsk": "assets/img/obninsk.jpg", "rod_drives": "assets/img/rod_drives.jpg", "chnpp4": "assets/img/chnpp4.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"rod_drives": "assets/img/rod_drives.jpg", "chnpp4": "assets/img/chnpp4.jpg"});
 window.SEG.inserts = [
-  { t0: 0.0, t1: 3.1, src: "obninsk", mix: true },
   { t0: 40.0, t1: 45.6, src: "rod_drives", cap: "приводы стержней управления" },
   { t0: 70.4, t1: 77.8, src: "chnpp4", cap: "Чернобыльская АЭС, четвёртый блок" }
 ];

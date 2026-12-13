@@ -168,5 +168,5 @@ window.SEG = {
 window.SEG.img = Object.assign(window.SEG.img || {}, {"refuel_blue": "assets/img/refuel_blue.jpg", "cherenkov": "assets/img/cherenkov.jpg"});
 window.SEG.inserts = [
   { t0: 12.0, t1: 18.5, src: "refuel_blue", cap: "перегрузка топлива — всё под водой" },
-  { t0: 35.0, t1: 42.0, src: "cherenkov", cap: "черенковское свечение — настоящее фото" }
+  { t0: 35.0, t1: 42.0, src: "cherenkov", cap: "черенковское свечение", fit: true }
 ];

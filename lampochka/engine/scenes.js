@@ -5,7 +5,9 @@ const SCENES = {};
 SCENES.photo = (g, lt, s) => {
   const im = IMG[s.src];
   const P = drawMedia(g, im, im.width, im.height, lt, s.d + (s.trans || 0), s.cam, s.opt || {});
-  (s.labels || []).forEach(L => { const [x, y] = P(L.u, L.v); label(g, x, y, L.text, lt, L.t0, L.t1 === undefined ? s.d + 1 : L.t1, L); });
+  // подписи на фото — плашкой сверху, без выносок-указателей (выноска часто «мажет» мимо объекта)
+  (s.labels || []).forEach(L => { const t1 = L.t1 === undefined ? s.d + 1 : L.t1; const a = Math.min(eo(seg(lt, L.t0, L.t0 + .4)), 1 - seg(lt, t1 - .3, t1));
+    if (a > 0) badge(g, L.text, W / 2, 120, a, { size: 44, bg: 'rgba(4,10,22,.85)', color: '#fff' }); });
   if (s.fx) s.fx(g, lt, s, P);
   if (s.chapter) chapterCard(g, s.chapter[0], s.chapter[1], lt, s.chapter[2] || 4);
 };

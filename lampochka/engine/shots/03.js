@@ -130,8 +130,7 @@ window.SEG = {
       } },
     { t0: 77.7, type: 'photo', src: 'laes', trans: .35, cam: { from: [1.0, .45, .45, 0], to: [1.18, .45, .4, 0] },
       credit: 'Фото: Ler from RU SPb, CC BY-SA 2.0, Wikimedia Commons',
-      labels: [{ u: .43, v: .2, text: 'Ленинградская АЭС-2 — ВВЭР-1200', t0: .5, dx: 160, dy: -60 }],
-      fx: (g, lt) => { badge(g, 'СТРОЯТ СЕРИЙНО', W / 2, H - 150, eo(seg(lt, 1.3, 1.8)), { size: 50 }); } },
+      fx: (g, lt) => { badge(g, 'Ленинградская АЭС · ВВЭР-1200', W / 2, 120, eo(seg(lt, .5, .9)), { size: 44, bg: 'rgba(4,10,22,.85)', color: '#fff' }); badge(g, 'СТРОЯТ СЕРИЙНО', W / 2, H - 150, eo(seg(lt, 1.3, 1.8)), { size: 50 }); } },
   ],
 };
 // --- вставки живых фото (tools/inserts.py) ---

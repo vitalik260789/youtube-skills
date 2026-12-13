@@ -284,7 +284,11 @@ function drawInserts(t) {
     if (ins.card) { const [x, y, w, h] = ins.card; resetCtx(ctx); photoCard(ctx, IMG[ins.src], x, y, w, h, a, ins.cardCap); continue; }
     const s = Object.assign({ d, trans: .35, cam: { from: [1.0, .5, .5, 0], to: [1.15, .5, .45, 0] } }, ins);
     resetCtx(bctx); bctx.fillStyle = C.bg; bctx.fillRect(0, 0, W, H);
-    SCENES.photo(bctx, lt, s);
+    if (ins.fit) { // фото целиком (не обрезая) на тёмном фоне — для вертикальных и «тесных» снимков
+      const im = IMG[ins.src]; blueprint(bctx, lt, { glow: '#13305a' });
+      const sc = Math.min((W - 160) / im.width, (H - 200) / im.height) * (1 + .04 * clamp(lt / d)), w = im.width * sc, h = im.height * sc;
+      bctx.save(); bctx.shadowColor = 'rgba(0,0,0,.6)'; bctx.shadowBlur = 40; bctx.drawImage(im, W / 2 - w / 2, H / 2 - 30 - h / 2, w, h); bctx.restore();
+    } else SCENES.photo(bctx, lt, s);
     if (ins.mix) { // фото фоном под текстовой сценой: тёмный фон сцены заменяется фото, светлый текст остаётся
       bctx.fillStyle = `rgba(2,6,14,${ins.mix === true ? .5 : ins.mix})`; bctx.fillRect(0, 0, W, H);
       bctx.globalCompositeOperation = 'lighten'; bctx.drawImage(canvas, 0, 0); bctx.globalCompositeOperation = 'source-over'; }

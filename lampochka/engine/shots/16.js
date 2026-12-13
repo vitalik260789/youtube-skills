@@ -65,13 +65,10 @@ window.SEG = {
 };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"nvaes2_units12": "assets/img/nvaes2_units12.jpg", "nvaes2_ct": "assets/img/nvaes2_ct.jpg", "plane": "assets/img/plane.jpg", "chnpp_nsc": "assets/img/chnpp_nsc.jpg", "smolensk": "assets/img/smolensk.jpg", "chnpp_ctrl": "assets/img/chnpp_ctrl.jpg", "dosimeter": "assets/img/dosimeter.jpg", "rostov_water": "assets/img/rostov_water.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"plane": "assets/img/plane.jpg", "chnpp_nsc": "assets/img/chnpp_nsc.jpg", "chnpp_ctrl": "assets/img/chnpp_ctrl.jpg", "dosimeter": "assets/img/dosimeter.jpg", "rostov_water": "assets/img/rostov_water.jpg"});
 window.SEG.inserts = [
-  { t0: TS['16'][17], t1: TS['16'][18] + 5, src: "nvaes2_units12", mix: 0.68 },
-  { t0: TS['16'][0], t1: TS['16'][1], src: "nvaes2_ct", mix: true },
   { t0: TS['16'][12] + 0.1, t1: TS['16'][13], src: "plane", cap: "меньше, чем от перелёта на самолёте" },
   { t0: TS['16'][13] + 0.1, t1: TS['16'][15], src: "chnpp_nsc", cap: "Чернобыльская АЭС сегодня" },
-  { t0: TS['16'][15] + 0.1, t1: TS['16'][15] + 3, src: "smolensk", cap: "Смоленская АЭС — реакторы РБМК" },
   { t0: TS['16'][15] + 3, t1: TS['16'][16], src: "chnpp_ctrl", cap: "щит управления РБМК, Чернобыль" },
   { t0: TS['16'][9] + 0.1, t1: TS['16'][11], src: "dosimeter" },
   { t0: TS['16'][11] + 0.1, t1: TS['16'][12], src: "rostov_water" }
