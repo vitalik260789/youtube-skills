@@ -18,7 +18,7 @@ function power(g, lt, s) {
   blueprint(g, lt, { glow: '#13305a', vx: 0, vy: 0 });
   topTitle(g, 'МОЩНОСТЬ БЛОКА', lt, .05, undefined, { size: 60 });
   const cx = 760, cy = 590, R = 300;
-  const full = eo(seg(lt, r(6, 5) - .2, r(6, 5) + .6)), bite = eio(seg(lt, r(8, 5), r(8, 5) + .9)), ang = .08 * 2 * Math.PI * bite;
+  const full = eo(seg(lt, .3, 1.1)), bite = eio(seg(lt, r(8, 5), r(8, 5) + .9)), ang = .08 * 2 * Math.PI * bite;
   // круг 1200 и «откушенный» сектор
   g.save(); g.globalAlpha = full; g.fillStyle = '#1d5fae'; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R * full, -Math.PI / 2 + ang, Math.PI * 1.5); g.closePath(); g.fill();
   if (bite > 0) { const off = 70 * bite, mid = -Math.PI / 2 + ang / 2; g.fillStyle = C.o; g.beginPath(); g.moveTo(cx + Math.cos(mid) * off, cy + Math.sin(mid) * off);
