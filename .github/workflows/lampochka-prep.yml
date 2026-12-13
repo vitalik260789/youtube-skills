@@ -1,0 +1,31 @@
+# «Лампочка»: подготовка — тайминги слов озвучки и кандидаты картинок с Commons.
+# Запуск: изменить lampochka/cloud/prep.txt и запушить в рабочую ветку (или Run workflow).
+name: "Лампочка: подготовка"
+on:
+  workflow_dispatch:
+    inputs:
+      blocks: { description: "Блоки для таймингов", default: "07 08 09 10 11 12 13 14 15 16 17 18" }
+      images: { description: "Качать кандидатов картинок (yes/no)", default: "yes" }
+  push:
+    branches: ["claude/**"]
+    paths: ["lampochka/cloud/prep.txt"]
+permissions: { contents: write }
+jobs:
+  words:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper
+      - working-directory: lampochka
+        run: python3 tools/words.py ${{ inputs.blocks || '07 08 09 10 11 12 13 14 15 16 17 18' }}
+      - uses: actions/upload-artifact@v4
+        with: { name: words, path: "lampochka/voice/align/*_words.json" }
+  images:
+    if: ${{ (inputs.images || 'yes') == 'yes' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: lampochka
+        run: python3 tools/fetch_candidates.py tools/wanted.tsv
+      - uses: actions/upload-artifact@v4
+        with: { name: cand, path: lampochka/assets/cand }
