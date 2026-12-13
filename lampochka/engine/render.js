@@ -100,7 +100,8 @@ function audioDur(f) {
     if ((i - n0) % 150 === 0) console.log(`${seg}: ${((i - n0) / FPS).toFixed(0)}s / ${((n1 - n0) / FPS).toFixed(0)}s  (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
   }
   ff.stdin.end();
-  await new Promise(r => ff.on('close', r));
+  const code = await new Promise(r => ff.on('close', r));
+  if (code) { console.log('ffmpeg failed, exit', code); await browser.close(); srv.close(); process.exit(1); }
   await browser.close(); srv.close();
   console.log('saved', out, ((Date.now() - t0) / 1000).toFixed(0) + 's');
 })();
