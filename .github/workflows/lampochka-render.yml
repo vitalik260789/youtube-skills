@@ -11,7 +11,7 @@ on:
       segments:
         description: "Какие блоки: 01-06, 03,05 или all"
         required: true
-        default: "01-06"
+        default: "all"
       machines:
         description: "Сколько машин сразу (1-20)"
         required: true
@@ -33,7 +33,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SEGMENTS: ${{ inputs.segments || '01-06' }}
+  SEGMENTS: ${{ inputs.segments || 'all' }}
   MACHINES: ${{ inputs.machines || '20' }}
   CHUNK: ${{ inputs.chunk || '10' }}
 

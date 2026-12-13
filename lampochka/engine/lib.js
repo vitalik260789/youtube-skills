@@ -267,3 +267,8 @@ function blueprint(g, lt, o = {}) {
   g.stroke(); g.restore();
   if (o.glow) glow(g, W * (o.gx || .5), H * (o.gy || .5), 900, o.glow, .35);
 }
+
+// Страховка: отрицательный радиус (из-за пружинящих easing) не должен ронять рендер.
+(() => { const P = CanvasRenderingContext2D.prototype, A = P.arc, E = P.ellipse;
+  P.arc = function (x, y, r, ...a) { return A.call(this, x, y, Math.max(0, r), ...a); };
+  P.ellipse = function (x, y, rx, ry, ...a) { return E.call(this, x, y, Math.max(0, rx), Math.max(0, ry), ...a); }; })();

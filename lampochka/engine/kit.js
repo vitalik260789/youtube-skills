@@ -35,7 +35,7 @@ function pipe(g, pts, col, w, lt, o = {}) {
 const PL = {
   vessel: [470, 930], pzr: [640, 690], sg: [860, 830], pump: [800, 1080],
   hp: [1420, 990], msr: [1560, 800], lp: [[1720, 990], [1900, 990], [2080, 990]], gen: [2270, 990],
-  cond: [1660, 1120, 470, 100], tower: [2780, 1300], trafo: [2470, 1180], diesel: [1150, 1240],
+  cond: [1660, 1120, 470, 100], tower: [2780, 1300], trafo: [2470, 1180], diesel: [1205, 1300],
 };
 // st: { a:{prim,sec,feed,tert,elec,grid}, flow, heat, dark, rods, hi:{...}, lt }
 function plant(g, lt, st = {}) {
@@ -61,6 +61,8 @@ function plant(g, lt, st = {}) {
   const [cx, cy, cw, ch] = PL.cond;
   pipe(g, [[cx + cw, cy + 70], [2560, cy + 70], [2560, 1250], [2660, 1250]], '#5fb7ff', 22, lt, { a: A.tert, flow, dim: hi.tert === 0 });
   pipe(g, [[2900, 1250], [3000, 1250], [3000, 1275], [cx + cw - 30, 1275], [cx + cw - 30, cy + ch]], '#2f7fd0', 22, lt, { a: A.tert, flow, dim: hi.tert === 0 });
+  // ЛЭП (за градирней)
+  { const [trx, try_] = PL.trafo; pipe(g, [[trx + 60, try_ - 20], [2620, try_ - 20], [2620, 980], [3150, 945], [3500, 945], [3850, 945], [4300, 945]], C.y, 10, lt, { a: A.grid * A.elec, flow: flow * A.grid, glow: hi.grid ? 1 : .3, speed: 260 }); }
   // градирня
   g.save(); g.globalAlpha *= A.tert;
   const [tx, ty] = PL.tower;
@@ -73,7 +75,7 @@ function plant(g, lt, st = {}) {
   g.restore();
   // ЛЭП
   g.save(); g.globalAlpha *= A.grid;
-  [2700, 3050, 3400].forEach((x, i) => iconPylonW(g, x + 300, 1300, 1));
+  [3150, 3500, 3850].forEach(x => iconPylonW(g, x, 1300, 1));
   g.restore();
   // первый контур
   const [vx, vy] = PL.vessel, [sx, sy] = PL.sg, [px, py] = PL.pump, [zx, zy] = PL.pzr;
@@ -143,7 +145,6 @@ function plant(g, lt, st = {}) {
   // электричество: генератор -> трансформатор -> ЛЭП
   const [trx, try_] = PL.trafo;
   pipe(g, [[gx + 80, gy], [trx, gy], [trx, try_ - 60]], C.y, 12, lt, { a: A.elec, flow: flow * A.elec, glow: hi.elec ? 1 : .3, speed: 260 });
-  pipe(g, [[trx + 60, try_ - 20], [2620, try_ - 20], [2620, 1000], [3000, 960], [3350, 960], [3700, 960]], C.y, 10, lt, { a: A.grid * A.elec, flow: flow * A.grid, glow: hi.grid ? 1 : .3, speed: 260 });
   g.save(); g.globalAlpha *= A.elec; g.fillStyle = '#6b7890'; rrect(g, trx - 60, try_ - 60, 120, 120, 12); g.fill();
   g.strokeStyle = hi.trafo ? C.y : '#9aa9bd'; g.lineWidth = hi.trafo ? 8 : 4; g.beginPath(); g.arc(trx - 18, try_, 30, 0, 7); g.moveTo(trx + 48, try_); g.arc(trx + 18, try_, 30, 0, 7); g.stroke(); g.restore();
   // дизели
