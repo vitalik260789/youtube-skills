@@ -10,8 +10,8 @@ for line in open(sys.argv[1], encoding="utf-8"):
     key, n, q = line.rstrip("\n").split("\t")
     vid = key.startswith("v_")
     try:
-        if vid: res = [m for m in search(q + " filetype:video", 20) if (m["mime"] or "").startswith("video") and (m["w"] or 0) >= 1200][:int(n)]
-        else: res = [m for m in search(q, 12) if (m["mime"] or "") in ("image/jpeg", "image/png") and (m["w"] or 0) >= 1200][:int(n)]
+        if vid: res = [m for m in search(q + " filetype:video", 40) if (m["mime"] or "").startswith("video") and (m["h"] or 0) >= 1000 and (m["w"] or 0) > (m["h"] or 0)][:int(n)]
+        else: res = [m for m in search(q, 40) if (m["mime"] or "") in ("image/jpeg", "image/png") and (m["w"] or 0) >= 1600 and (m["w"] or 0) > 1.2 * (m["h"] or 1)][:int(n)]
     except Exception as e:
         print("search failed", key, e); continue
     for i, m in enumerate(res):
