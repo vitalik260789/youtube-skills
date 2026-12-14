@@ -54,14 +54,14 @@ def info(pages):
 
 def search(q, n=15):
     d = api({"action": "query", "generator": "search", "gsrsearch": q, "gsrnamespace": 6, "gsrlimit": n,
-             "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 2560})
+             "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1920})
     pages = sorted(d.get("query", {}).get("pages", []), key=lambda p: p.get("index", 0))
     return info(pages)
 
 
 def get(title, dest):
     d = api({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",
-             "iiurlwidth": 2560})
+             "iiurlwidth": 1920})
     meta = info(d["query"]["pages"])[0]
     dest = ROOT / dest
     dest.parent.mkdir(parents=True, exist_ok=True)

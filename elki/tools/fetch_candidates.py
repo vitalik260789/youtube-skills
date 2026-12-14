@@ -5,6 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from commons import search, UA, ROOT
 out = ROOT / "assets" / "cand"; out.mkdir(parents=True, exist_ok=True)
 idx = open(out / "index.jsonl", "a", encoding="utf-8")
+seen = set()
 for line in open(sys.argv[1], encoding="utf-8"):
     if not line.strip() or line.startswith("#"): continue
     key, n, q = line.rstrip("\n").split("\t")
@@ -14,7 +15,9 @@ for line in open(sys.argv[1], encoding="utf-8"):
         else: res = [m for m in search(q, 40) if (m["mime"] or "") in ("image/jpeg", "image/png") and (m["w"] or 0) >= 1600 and (m["w"] or 0) > 1.2 * (m["h"] or 1)][:int(n)]
     except Exception as e:
         print("search failed", key, e); continue
+    res = [m for m in res if m["title"] not in seen]
     for i, m in enumerate(res):
+        seen.add(m["title"])
         dest = out / (f"{key}_{i}.src" if vid else f"{key}_{i}.jpg")
         ok = False
         for att in range(5):
