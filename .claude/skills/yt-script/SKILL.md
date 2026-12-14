@@ -1,11 +1,10 @@
 ---
 name: yt-script
 description: >-
-  Write a YouTube video script from a raw idea - hook options off 21
-  formulas, scored, then the full spoken script with the retention beats
-  marked. Use whenever the user wants a video script, a hook, an opening
-  line, "what should I say", "write my next video", or is about to record
-  and does not have the first fifteen seconds yet.
+  Score and brainstorm English hook options off 21 formulas (hookscore.py).
+  Not for writing scripts for the «Лампочка» channel or any Russian video
+  script: those always go through the video-script skill. Use only when the
+  user explicitly asks for yt-script or for scored English hook variants.
 ---
 
 # yt-script
