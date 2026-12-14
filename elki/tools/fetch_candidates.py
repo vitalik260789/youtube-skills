@@ -8,12 +8,14 @@ idx = open(out / "index.jsonl", "a", encoding="utf-8")
 for line in open(sys.argv[1], encoding="utf-8"):
     if not line.strip() or line.startswith("#"): continue
     key, n, q = line.rstrip("\n").split("\t")
+    vid = key.startswith("v_")
     try:
-        res = [m for m in search(q, 12) if (m["mime"] or "") in ("image/jpeg", "image/png") and (m["w"] or 0) >= 1200][:int(n)]
+        if vid: res = [m for m in search(q + " filetype:video", 20) if (m["mime"] or "").startswith("video") and (m["w"] or 0) >= 1200][:int(n)]
+        else: res = [m for m in search(q, 12) if (m["mime"] or "") in ("image/jpeg", "image/png") and (m["w"] or 0) >= 1200][:int(n)]
     except Exception as e:
         print("search failed", key, e); continue
     for i, m in enumerate(res):
-        dest = out / f"{key}_{i}.jpg"
+        dest = out / (f"{key}_{i}.src" if vid else f"{key}_{i}.jpg")
         ok = False
         for att in range(5):
             try:
@@ -22,6 +24,14 @@ for line in open(sys.argv[1], encoding="utf-8"):
             except Exception as e:
                 print("dl retry", key, i, e); time.sleep(15 * (att + 1))
         if not ok: continue
+        if vid:
+            import subprocess
+            mp4 = out / f"{key}_{i}.mp4"
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(dest), "-t", "30", "-an", "-vf", "scale=1920:-2,fps=30", "-c:v", "libx264", "-crf", "22", "-preset", "fast", "-pix_fmt", "yuv420p", str(mp4)])
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-vf", "fps=1/5,scale=480:-2,tile=3x2", "-frames:v", "1", str(out / f"{key}_{i}_sheet.jpg")])
+            dest.unlink()
+            if r.returncode or not mp4.exists(): continue
+            dest = mp4
         m["file"] = f"assets/cand/{dest.name}"; m["key"] = key; m["q"] = q
         idx.write(json.dumps(m, ensure_ascii=False) + "\n"); idx.flush()
         print(key, i, m["license"], m["title"]); time.sleep(4)

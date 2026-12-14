@@ -1,0 +1,27 @@
+v_xlights	3	Christmas lights
+v_xtree	3	Christmas tree lights
+v_snow	2	snowfall night
+v_kettle	2	boiling water kettle
+v_powerline	2	power line
+v_city	2	city night timelapse
+v_npp	2	nuclear power plant
+v_cooling	2	cooling tower steam
+f_novo	3	Novovoronezh Nuclear Power Plant
+f_control	2	nuclear power plant control room
+f_substation	2	electrical substation winter
+f_pylons	2	power line pylons snow
+f_socket	2	electrical outlet plug
+f_johnson	2	Edward H. Johnson Christmas tree 1882
+f_edison	1	Thomas Edison portrait
+f_candles	2	Christmas tree candles
+f_oldlights	2	vintage Christmas lights bulbs
+f_ledlights	2	LED Christmas lights close-up
+f_houselights	3	house Christmas lights decoration
+f_market	2	Christmas market night
+f_redsquare	2	Red Square New Year tree
+f_rockefeller	2	Rockefeller Center Christmas Tree
+f_moscownight	2	Moscow night winter illumination
+f_meter	2	electricity meter
+f_family	2	family Christmas tree living room
+f_fuel	2	nuclear fuel assembly
+f_reactorhall	2	reactor hall VVER
