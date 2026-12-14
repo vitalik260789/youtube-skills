@@ -232,7 +232,7 @@ function makeKettle(THREE, o = {}) {
   const handle = new THREE.Mesh(new THREE.TorusGeometry(.42, .07, 16, 48, Math.PI * 1.1), shell); handle.position.set(-.62, .72, 0); handle.rotation.z = Math.PI * .45; g.add(handle);
   const spout = new THREE.Mesh(new THREE.CylinderGeometry(.06, .16, .5, 24), shell); spout.position.set(.72, 1.05, 0); spout.rotation.z = -1.0; g.add(spout);
   const lid = new THREE.Mesh(new THREE.CylinderGeometry(.3, .32, .06, 48), shell); lid.position.y = 1.37; g.add(lid);
-  const win = new THREE.Mesh(new THREE.BoxGeometry(.06, .7, .2), new THREE.MeshPhysicalMaterial({ color: 0x5ea8ff, roughness: .05, transmission: .6, thickness: .1 })); win.position.set(.6, .65, 0); win.rotation.z = .06; g.add(win);
+  const win = new THREE.Mesh(new THREE.BoxGeometry(.06, .7, .2), new THREE.MeshStandardMaterial({ color: 0x5ea8ff, roughness: .1, metalness: .2, emissive: 0x0a2850 })); win.position.set(.6, .65, 0); win.rotation.z = .06; g.add(win);
   const led = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(.4, 1.2, 3), toneMapped: false })); led.position.set(-.3, .02, .62); g.add(led);
   return g;
 }

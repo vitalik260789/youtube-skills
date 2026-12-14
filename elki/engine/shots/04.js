@@ -21,12 +21,12 @@ function kettleStage(THREE) {
   const N = 60 * 60, step = 2.1, cells = [];
   for (let i = 0; i < 60; i++) for (let j = 0; j < 60; j++) { const x = (i - 30) * step, z = (j - 30) * step; if (i === 30 && j === 30) continue; cells.push([x, z, Math.hypot(x, z * 1.3)]); }
   cells.sort((a, b) => a[2] - b[2]);
-  const im = new THREE.InstancedMesh(bodyG, new THREE.MeshPhysicalMaterial({ color: 0xdde3ea, roughness: .32, clearcoat: .6 }), cells.length);
+  const im = new THREE.InstancedMesh(bodyG, new THREE.MeshStandardMaterial({ color: 0xdde3ea, roughness: .3 }), cells.length);
   const leds = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 1.4, 3.5), toneMapped: false }), cells.length);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), R = rng(5);
   cells.forEach(([x, z], i) => { q.setFromAxisAngle(up, R() * .6 - .3); m4.compose(new THREE.Vector3(x, .07, z), q, new THREE.Vector3(1, 1, 1)); im.setMatrixAt(i, m4);
     m4.makeTranslation(x - .3, .03, z + .62); leds.setMatrixAt(i, m4); });
-  im.castShadow = im.receiveShadow = true; im.count = 0; leds.count = 0; scene.add(im); scene.add(leds);
+  im.castShadow = false; im.receiveShadow = false; im.count = 0; leds.count = 0; scene.add(im); scene.add(leds);
   return { scene, camera, bloom: [.7, .45, .97], update: (lt, s) => {
     const t = i => r(i, 0);
     const on = lt > t(5) ? 1 : 0; hero.rotation.y = -.6 + lt * .06;
