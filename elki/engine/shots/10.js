@@ -24,5 +24,5 @@ function season(g, lt, s) {
     if (lt > t(16)) card(g, 1140, 960, 1000, 150, eo(seg(lt, t(16), t(16) + .4)), {}, g2 => { ltxt(g2, 'старая ёлка: 80 Вт × 180 ч ≈ 14,4 кВт·ч', 0, 0, 44, '#ffb347', 700); });
   }
 }
-window.SEG = { img: {}, shots: [{ t0: 0, type: 'custom', trans: .3, fn: season }] };
+window.SEG = { img: { famtree: 'assets/img/family_tree.jpg', vint: 'assets/img/vintage_tree.jpg', }, shots: [{ t0: 0, type: 'custom', trans: .3, fn: season }], inserts: [{ t0: .3, t1: T[2] - .3, src: 'famtree' }, { t0: T[16], t1: T[16] + 3.4, src: 'vint', cap: 'ёлка с лампами накаливания' }] };
 })();

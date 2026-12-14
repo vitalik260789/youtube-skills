@@ -80,8 +80,8 @@ function kwh(g, lt, s) {
   if (lt > t(19)) badge(g, 'именно кВт·ч приходят в квитанции', W / 2, 1020, eo(seg(lt, t(19), t(19) + .4)) * (1 - seg(lt, t(20), t(20) + .3)), { size: 40, bg: 'rgba(40,60,90,.95)', color: '#fff' });
   if (lt > t(21)) badge(g, 'запомнили: чайник полчаса = 1 кВт·ч', W / 2, 1020, eo(seg(lt, t(21), t(21) + .4)), { size: 44 });
 }
-window.SEG = { img: { kettle: 'assets/img/kettle.jpg' }, shots: [
+window.SEG = { vid: { kettlev: 'assets/vid/kettle_v.webm' }, img: {  kettle: 'assets/img/kettle.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .35, fn: kettles },
   { t0: T[13], type: 'custom', trans: .35, fn: kwh },
-], inserts: [{ t0: T[3] + .2, t1: Math.max(T[5], T[3] + 3.4), src: 'kettle', fit: true, cap: 'обычный электрочайник' }] };
+], inserts: [{ t0: T[12] - .3, t1: T[13] + .6, src: 'kettlev', vid: true, start: 1 }, { t0: T[3] + .2, t1: Math.max(T[5], T[3] + 3.4), src: 'kettle', fit: true, cap: 'обычный электрочайник' }] };
 })();

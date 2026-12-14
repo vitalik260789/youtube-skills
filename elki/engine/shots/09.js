@@ -51,10 +51,10 @@ function howMany(g, lt, s) {
   if (lt > t(12)) card(g, 1400, 1010, 760, 110, eo(seg(lt, t(12), t(12) + .4)), {}, g2 => { ltxt(g2, 'светодиоды: ≈ 2,3 млн домов', 0, 0, 44, '#8fd0ff', 700); });
   if (lt > t(14)) badge(g, 'от одного реактора', W / 2, 230, eo(seg(lt, t(14), t(14) + .4)), { size: 50 });
 }
-window.SEG = { img: { house: 'assets/img/house.jpg' }, shots: [
+window.SEG = { vid: { housev: 'assets/vid/house_lights_v.webm' }, img: { hl1: 'assets/img/house_lights1.jpg', hl2: 'assets/img/house_lights2.jpg',  house: 'assets/img/house.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: intro },
   { t0: T[1], type: 'photo', src: 'house', trans: .35, cam: { from: [1.0, .5, .55, 0], to: [1.2, .5, .5, 0] }, labels: [{ text: 'дом в рождественских гирляндах', t0: .4 }] },
   { t0: T[4], type: 'custom', trans: .35, fn: houses },
   { t0: T[10], type: 'custom', trans: .35, fn: howMany },
-] };
+], inserts: [{ t0: T[2], t1: T[3], src: 'housev', vid: true }, { t0: T[3], t1: T[4], src: 'hl1' }, { t0: T[13] - .4, t1: T[14] + .9, src: 'hl2' }] };
 })();

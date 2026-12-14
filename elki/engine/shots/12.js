@@ -51,7 +51,7 @@ function guess(g, lt, s) {
   if (lt > t(24)) card(g, W / 2, 750, 1300, 260, eo(seg(lt, t(24), t(24) + .4)), {}, g2 => { ltxt(g2, 'честности ради: со старыми лампами', 0, -70, 44, C.dim, 500);
     ltxt(g2, '≈ 555 млн ёлок с блока', 0, 10, 76, '#ffb347', 700); const b = eo(seg(lt, t(26), t(26) + .4)); g2.globalAlpha *= b; ltxt(g2, 'тоже немало, но не на всю планету', 0, 90, 40, C.ink, 500); });
 }
-window.SEG = { img: { earth: 'assets/img/earth.jpg', laes: 'assets/img/laes2_01.jpg' }, shots: [
+window.SEG = { img: { rock: 'assets/img/rockefeller_tree.jpg', gum: 'assets/img/gum_tree.jpg',  earth: 'assets/img/earth.jpg', laes: 'assets/img/laes2_01.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: year },
   { t0: T[7], type: 'photo', src: 'earth', trans: .35, cam: { from: [1.0, .5, .5, 0], to: [1.1, .5, .45, 0] }, opt: { filter: 'contrast(1.1)' }, labels: [{ text: 'на Земле ≈ 8 миллиардов человек', t0: .3 }] },
   { t0: T[8], type: 'custom', trans: .35, fn: planet },
@@ -59,5 +59,5 @@ window.SEG = { img: { earth: 'assets/img/earth.jpg', laes: 'assets/img/laes2_01.
   { t0: T[12], type: 'custom', trans: .35, fn: twoUnits },
   { t0: T[16], type: 'custom', trans: .35, fn: allRussia },
   { t0: T[22], type: 'custom', trans: .35, fn: guess },
-] };
+], inserts: [{ t0: T[14] + .2, t1: T[15] + .3, src: 'rock' }, { t0: T[21], t1: T[22] + .2, src: 'gum' }] };
 })();

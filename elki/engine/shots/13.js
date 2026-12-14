@@ -22,9 +22,9 @@ function pellet(g, lt, s) {
   if (lt > t(5)) { bigNum(g, 1220, 680, 500, lt, t(5), { size: 170, unit: '+', dur: 1.2 }); txt(g, 'Новых годов подряд', 1220, 780, { size: 56, align: 'center', color: C.y, alpha: eo(seg(lt, t(5) + .5, t(5) + .9)) }); }
   if (lt > t(6)) caption(g, 'из кусочка размером с ноготь', lt, t(6), s.d + 1, { y: 960, size: 48 });
 }
-window.SEG = { img: { pel: 'assets/img/fuel_pellets.jpg' }, shots: [
+window.SEG = { img: { peld: 'assets/img/pellets_display.jpg',  pel: 'assets/img/fuel_pellets.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: (g, lt, s) => { draw3(g, 'pel13i', pelletStage, lt, Object.assign({}, s, { k: [[0, [0, 1.2, 6], [0, .3, 0], 28], [s.d + .5, [0, 1.6, 4.5], [0, .5, 0], 28]] })); dim3(g, .35); kinetic(g, 'БОНУС', W / 2, 300, lt, .05, undefined, { size: 160, align: 'center', color: C.y, spacing: 10 }); txt(g, 'одна таблетка урана', W / 2, 410, { size: 60, align: 'center', alpha: eo(seg(lt, .5, .9)) }); } },
   { t0: T[1], type: 'photo', src: 'pel', trans: .35, cam: { from: [1.0, .65, .4, 0], to: [1.25, .68, .38, 0] }, labels: [{ text: 'топливные таблетки: несколько граммов каждая', t0: .4 }] },
   { t0: T[3], type: 'custom', trans: .35, fn: pellet },
-] };
+], inserts: [{ t0: T[6], t1: T[6] + 3.4, src: 'peld', cap: 'топливные таблетки в музее станции' }] };
 })();

@@ -117,11 +117,11 @@ function gameScene(g, lt, s) {
     const c = eo(seg(lt, r(19, 14), r(19, 14) + .4)); if (c > 0) { g2.globalAlpha *= c; ltxt(g2, 'в конце сверимся, кто был ближе!', 0, 150, 40, C.dim, 500); }
   });
 }
-window.SEG = { img: { prev: 'assets/img/prev_video.jpg', lep: 'assets/img/lep.jpg' }, shots: [
+window.SEG = { img: { subst: 'assets/img/substation_winter.jpg',  prev: 'assets/img/prev_video.jpg', lep: 'assets/img/lep.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: 0, fn: socketScene },
   { t0: T[5], type: 'custom', trans: .35, fn: routeScene },
   { t0: T[10], type: 'custom', trans: .35, fn: prevVideo },
   { t0: T[12], type: 'custom', trans: .35, fn: todayScene },
   { t0: T[14], type: 'custom', trans: .35, fn: gameScene },
-], inserts: [] };
+], inserts: [{ t0: T[6] + .3, t1: T[6] + 3.7, src: 'subst', cap: 'подстанция' }, ] };
 })();

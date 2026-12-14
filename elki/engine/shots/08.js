@@ -48,8 +48,8 @@ function russia(g, lt, s) {
   if (old > 0) { badge(g, 'старые лампы: 1,1 млрд ÷ 80 ≈ 14 млн', 640, 140, old, { size: 50, bg: '#ffb347' });
     if (lt > t(16)) badge(g, 'разница в 8 раз — вот что значат светодиоды', W / 2, 1000, eo(seg(lt, t(16), t(16) + .4)), { size: 46, bg: 'rgba(40,60,90,.95)', color: '#fff' }); }
 }
-window.SEG = { img: {}, shots: [
+window.SEG = { img: { redsq: 'assets/img/redsquare_tree.jpg', }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: calc },
   { t0: T[8], type: 'custom', trans: .35, fn: russia },
-] };
+], inserts: [{ t0: T[11], t1: T[11] + 3.4, src: 'redsq', cap: 'ёлка на Красной площади' }] };
 })();

@@ -96,11 +96,11 @@ function city(g, lt, s) {
     txt(g, '✗  «один блок освещает город на 8 млн человек»', W / 2, 440, { size: 54, align: 'center', color: C.r, alpha: f });
     txt(g, '✓  «один блок — домашний свет 3 млн семей»', W / 2, 600, { size: 58, align: 'center', color: C.g, alpha: tr }); }
 }
-window.SEG = { img: { block: 'assets/img/block.jpg' }, shots: [
+window.SEG = { img: { famtree: 'assets/img/family_tree.jpg', street: 'assets/img/street_lights.jpg',  block: 'assets/img/block.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: homes },
   { t0: T[2], type: 'custom', trans: .35, fn: family },
   { t0: T[7], type: 'custom', trans: .35, fn: year },
   { t0: T[16], type: 'custom', trans: .35, fn: divide },
   { t0: T[20], type: 'custom', trans: .35, fn: city },
-] };
+], inserts: [{ t0: T[4] + .1, t1: T[4] + 3.6, src: 'famtree' }, { t0: T[24], t1: T[25] + .3, src: 'street' }] };
 })();

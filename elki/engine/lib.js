@@ -71,6 +71,7 @@ window.frameAt = async function (t, mime) {
     const lt = t - s.t0;
     await seekVid(VID[s.src], (s.start || 0) + lt * (s.rate || 1));
   }
+  for (const ins of (window.SEG.inserts || [])) if (ins.vid && VID[ins.src] && t >= ins.t0 && t <= ins.t1) await seekVid(VID[ins.src], (ins.start || 0) + (t - ins.t0) * (ins.rate || 1));
   draw(t, act);
   return canvas.toDataURL(mime, 0.92).split(',')[1];
 };
@@ -289,7 +290,8 @@ function drawInserts(t) {
       const im = IMG[ins.src]; blueprint(bctx, lt, { glow: '#13305a' });
       const sc = Math.min((W - 160) / im.width, (H - 200) / im.height) * (1 + .04 * clamp(lt / d)), w = im.width * sc, h = im.height * sc;
       bctx.save(); bctx.shadowColor = 'rgba(0,0,0,.6)'; bctx.shadowBlur = 40; bctx.drawImage(im, W / 2 - w / 2, H / 2 - 30 - h / 2, w, h); bctx.restore();
-    } else SCENES.photo(bctx, lt, s);
+    } else if (ins.vid) SCENES.video(bctx, lt, Object.assign({ cam: { from: [1.0, .5, .5, 0], to: [1.06, .5, .5, 0] } }, ins, { d }));
+    else SCENES.photo(bctx, lt, s);
     if (ins.mix) { // фото фоном под текстовой сценой: тёмный фон сцены заменяется фото, светлый текст остаётся
       bctx.fillStyle = `rgba(2,6,14,${ins.mix === true ? .5 : ins.mix})`; bctx.fillRect(0, 0, W, H);
       bctx.globalCompositeOperation = 'lighten'; bctx.drawImage(canvas, 0, 0); bctx.globalCompositeOperation = 'source-over'; }

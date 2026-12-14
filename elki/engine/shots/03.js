@@ -66,9 +66,9 @@ function power(g, lt, s) {
   const st = back(seg(lt, r(12, 5), r(12, 5) + .5));
   if (st > 0) { g.save(); g.translate(700, 990); g.rotate(-.04); badge(g, 'считаем с этой цифрой', 0, 0, st, { size: 46 }); g.restore(); }
 }
-window.SEG = { img: { unit: 'assets/img/laes_winter.jpg' }, shots: [
+window.SEG = { img: { ctrl: 'assets/img/control_room.jpg',  unit: 'assets/img/laes_winter.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: hero },
   { t0: T[3], type: 'custom', trans: .35, fn: first },
   { t0: T[5], type: 'custom', trans: .35, fn: power },
-] };
+], inserts: [{ t0: T[9], t1: T[10] + .5, src: 'ctrl', cap: 'блочный щит управления' }] };
 })();

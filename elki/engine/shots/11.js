@@ -20,5 +20,5 @@ function day(g, lt, s) {
     bigNum(g, W / 2, 440, 14700000, lt, t(4), { size: 170, dur: 1.5 }); txt(g, 'ёлок на весь праздник', W / 2, 540, { size: 56, align: 'center', color: C.y, alpha: eo(seg(lt, t(4) + .5, t(4) + .9)) }); }
   if (lt > t(6)) caption(g, 'на электричестве всего за одни сутки', lt, t(6), s.d + 1, { y: 250, size: 48 });
 }
-window.SEG = { img: {}, shots: [{ t0: 0, type: 'custom', trans: .3, fn: day }] };
+window.SEG = { img: { market: 'assets/img/market_night.jpg', }, shots: [{ t0: 0, type: 'custom', trans: .3, fn: day }], inserts: [{ t0: T[7] + .2, t1: T[7] + 4, src: 'market' }] };
 })();
