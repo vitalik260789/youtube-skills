@@ -1,10 +1,18 @@
 // Блок 15 — финал: подписка, лайк, вопрос в комментарии, с Новым годом
 (() => {
 const T = TS['15'];
+function finStage(THREE) {
+  const scene = new THREE.Scene(), camera = newCam(THREE, 32);
+  nightWorld(THREE, scene, { fog: .03, sh: 20, moon: .6 });
+  const tr = makeFir(THREE, 4, { lights: 180, snow: true, seed: 15 }); scene.add(tr.group);
+  const pts = []; const R = rng(5); for (let i = 0; i < 300; i++) { const a = R() * 6.28, rr = 8 + R() * 40, x = Math.cos(a) * rr, z = Math.sin(a) * rr - 8; if (z > -4 && Math.abs(x) < 10) continue; pts.push([x, z, 2 + R() * 3]); }
+  const forest = makeForest(THREE, scene, pts, { per: 6, size: .6, seed: 6 }); const snow = snowfall(THREE, scene, 3000, [30, 15, 30], [0, 0, 2]);
+  return { scene, camera, bloom: [.85, .5, .82], update: (lt, s) => { snow(lt); tr.setLights(1, lt, 1); forest(() => eo(seg(lt, 1, 4)), lt); tr.group.rotation.y = lt * .05;
+    camKeys(camera, lt, [[0, [4, 2.5, 10], [3.2, 2.2, 0], 32], [s.d + .5, [6, 3, 12], [4.4, 2.6, 0], 32]]); } };
+}
 function finale(g, lt, s) {
-  blueprint(g, lt, { glow: '#13305a', vx: 0, vy: 0 });
-  tree(g, 420, 1020, 760, 1, lt, { lights: 64 });
-  snow(g, lt, .8); topGarland(g, lt, eo(seg(lt, .2, .8)));
+  draw3(g, 'fin15', finStage, lt, s); topGarland(g, lt, eo(seg(lt, .2, .8)));
+  { const gr = g.createLinearGradient(700, 0, W, 0); gr.addColorStop(0, 'rgba(4,10,22,0)'); gr.addColorStop(.3, 'rgba(4,10,22,.6)'); gr.addColorStop(1, 'rgba(4,10,22,.75)'); g.fillStyle = gr; g.fillRect(700, 0, W - 700, H); }
   txt(g, 'вашей ёлке там места хватит', 1240, 300, { size: 56, align: 'center', alpha: eo(seg(lt, .4, .9)) * (1 - seg(lt, T[1] - .3, T[1])) });
   txt(g, 'с огромным запасом', 1240, 380, { size: 56, align: 'center', color: C.y, alpha: eo(seg(lt, 1, 1.4)) * (1 - seg(lt, T[1] - .3, T[1])) });
   const sa = eo(seg(lt, T[1], T[1] + .5));

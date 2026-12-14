@@ -212,7 +212,7 @@ function makeHouse(THREE, o = {}) {
   const body = new THREE.Mesh(new (window.T3.RoundedBoxGeometry)(4, 2.6, 3.2, 2, .06), wall); body.position.y = 1.3; body.castShadow = body.receiveShadow = true; g.add(body);
   const roofS = new THREE.Shape(); roofS.moveTo(-2.3, 0); roofS.lineTo(0, 1.7); roofS.lineTo(2.3, 0); roofS.lineTo(-2.3, 0);
   const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(roofS, { depth: 3.6, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: 0xdfe8f5, roughness: .95 })); roof.position.set(0, 2.6, -1.8); roof.castShadow = true; g.add(roof);
-  const winMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.7, .8), toneMapped: false });
+  const winMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, .85, .4), toneMapped: false });
   [[-1.1, 1.5], [1.1, 1.5]].forEach(([x, y]) => { const w = new THREE.Mesh(new THREE.PlaneGeometry(.8, .7), winMat); w.position.set(x, y, 1.61); g.add(w); });
   const door = new THREE.Mesh(new THREE.PlaneGeometry(.7, 1.3), new THREE.MeshStandardMaterial({ color: 0x3a2618, roughness: .8 })); door.position.set(0, .65, 1.611); g.add(door);
   const wl = new THREE.PointLight(0xffb060, 3, 6, 2); wl.position.set(0, 1.5, 2.4); g.add(wl);
@@ -265,7 +265,7 @@ function makeGlobe(THREE, scene, r = 5) {
   grp.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: .16 * r / 5, map: G3.dot, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })));
   scene.add(grp); scene.remove(ocean); grp.add(atm);
   const R = rng(9), ord = WORLD_DOTS.map(() => R()), c = new THREE.Color();
-  return { grp, set: (p, lt, pal = BULB) => { for (let i = 0; i < n; i++) { const on = clamp((p - ord[i]) / .04) * (.75 + .25 * Math.sin(lt * 3 + i)); c.set(pal[i % pal.length]).multiplyScalar(on * 2); col.set([c.r, c.g, c.b], i * 3); } geo.attributes.color.needsUpdate = true; } };
+  return { grp, set: (p, lt, pal = BULB, flt) => { for (let i = 0; i < n; i++) { const on = (flt && !flt(WORLD_DOTS[i], ord[i])) ? 0 : clamp((p - ord[i]) / .04) * (.75 + .25 * Math.sin(lt * 3 + i)); c.set(pal[i % pal.length]).multiplyScalar(on * 2); col.set([c.r, c.g, c.b], i * 3); } geo.attributes.color.needsUpdate = true; } };
 }
 // тёмная «студия» для инфографики: пол-зеркало, дымка, мягкий свет сверху
 function studio(THREE, scene, o = {}) {
@@ -274,7 +274,7 @@ function studio(THREE, scene, o = {}) {
   const key = new THREE.SpotLight(o.key || 0xffe2b0, o.ki || 120, 60, .55, .6, 1.6); key.position.set(-6, 12, 8); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; scene.add(key); scene.add(key.target);
   const rim = new THREE.DirectionalLight(o.rim || 0x6aa0ff, o.ri || 1.4); rim.position.set(6, 5, -8); scene.add(rim);
   scene.add(new THREE.HemisphereLight(0x2a4a80, 0x0a0f1a, .5));
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: o.floor || 0x0c1830, roughness: .62, metalness: 0, roughnessMap: noiseTex(THREE, 256, 100, 50, 21) }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: o.floor || 0x0c1830, roughness: .85, metalness: 0, roughnessMap: noiseTex(THREE, 256, 100, 50, 21) }));
   floor.material.roughnessMap.repeat.set(30, 30); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   return key;
 }
@@ -293,3 +293,90 @@ function makeCity(THREE, scene, o = {}) {
   scene.add(lamps);
   return { blocks, set: p => blocks.forEach(b => b.userData.set(p)) };
 }
+// 3D-столбик (для сравнений): set(k) — высота 0..1 от h
+function makeBar(THREE, w, h, color, o = {}) {
+  const g = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color, roughness: .3, clearcoat: .8, emissive: color, emissiveIntensity: o.glow || .15 });
+  const b = new THREE.Mesh(new (window.T3.RoundedBoxGeometry)(w, 1, w, 3, w * .08), m); b.castShadow = b.receiveShadow = true; g.add(b);
+  g.userData.set = k => { k = Math.max(.002, k); b.scale.y = h * k; b.position.y = h * k / 2; g.userData.top = h * k; };
+  g.userData.set(0); return g;
+}
+// лампа накаливания крупно: стекло + раскалённая нить
+function makeBulb(THREE, s = 1) {
+  const g = new THREE.Group();
+  const glass = new THREE.Mesh(lathe(THREE, [[0, 0], [.22, 0], [.24, .3], [.42, .7], [.5, 1.0], [.46, 1.3], [.3, 1.5], [0, 1.55]], 64),
+    new THREE.MeshStandardMaterial({ color: 0xfff1d8, roughness: .05, metalness: 0, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide }));
+  g.add(glass);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.22, .2, .42, 48), new THREE.MeshStandardMaterial({ color: 0xb8b0a0, metalness: 1, roughness: .3 })); base.position.y = -.2; g.add(base);
+  const pts = []; for (let i = 0; i <= 60; i++) { const k = i / 60; pts.push(new THREE.Vector3(-.2 + .4 * k, 1.0 + Math.sin(k * Math.PI * 10) * .035, Math.cos(k * Math.PI * 10) * .035)); }
+  const filMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 2.2, .7), toneMapped: false });
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, .008, 6), filMat));
+  for (const x of [-.2, .2]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, 1.0, 6), new THREE.MeshStandardMaterial({ color: 0x777777, metalness: 1 })); w.position.set(x, .5, 0); g.add(w); }
+  const L = new THREE.PointLight(0xffa040, 0, 8, 2); L.position.y = 1; g.add(L);
+  g.userData.set = on => { filMat.color.setRGB(4 * on + .05, 2.2 * on + .02, .7 * on); L.intensity = 6 * on; };
+  g.scale.setScalar(s); return g;
+}
+// дом, обвешанный гирляндами по всем рёбрам: set(on, pal)
+function makeLitHouse(THREE, o = {}) {
+  const g = makeHouse(THREE, o);
+  const P = [], add = (a, b, n) => { for (let i = 0; i <= n; i++) { const k = i / n; P.push([lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]); } };
+  const z = 1.62, zb = -1.62;
+  add([-2, .05, z], [2, .05, z], 22); add([-2, 2.6, z], [2, 2.6, z], 22); add([-2, .05, z], [-2, 2.6, z], 14); add([2, .05, z], [2, 2.6, z], 14);
+  add([2.02, .05, 1.6], [2.02, .05, -1.6], 16); add([2.02, 2.6, 1.6], [2.02, 2.6, -1.6], 16);
+  add([-2.3, 2.62, 1.85], [0, 4.32, 1.85], 14); add([0, 4.32, 1.85], [2.3, 2.62, 1.85], 14); add([0, 4.32, 1.85], [0, 4.32, -1.8], 18);
+  for (const [x, y] of [[-1.1, 1.5], [1.1, 1.5]]) { add([x - .45, y - .4, z + .01], [x + .45, y - .4, z + .01], 5); add([x - .45, y + .4, z + .01], [x + .45, y + .4, z + .01], 5); }
+  const n = P.length, pos = new Float32Array(n * 3), col = new Float32Array(n * 3); P.forEach((p, i) => pos.set(p, i * 3));
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); lg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.add(new THREE.Points(lg, new THREE.PointsMaterial({ size: o.size || .26, map: G3.dot, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })));
+  const L = new THREE.PointLight(0xffc070, 0, 10, 2); L.position.set(0, 2, 3.5); g.add(L);
+  const c = new THREE.Color();
+  g.userData.set = (on, pal = BULB, lt = 0) => { for (let i = 0; i < n; i++) { c.set(pal[i % pal.length]).multiplyScalar(on * 2.2 * (.85 + .15 * Math.sin(lt * 3 + i))); col.set([c.r, c.g, c.b], i * 3); } lg.attributes.color.needsUpdate = true; L.intensity = on * (o.li || 4); L.color.set(pal[0]); };
+  g.userData.set(0); return g;
+}
+// ---------- готовые сцены-фабрики (общие для блоков) ----------
+// ночная станция: keys(lt, s) -> массив ключей камеры
+function plantNightStage(keys) { return THREE => {
+  const scene = new THREE.Scene(), camera = newCam(THREE, 30);
+  nightWorld(THREE, scene, { fog: .012, sh: 40, moon: .6, hemi: .4 });
+  const plant = makePlant(THREE, 1.6); scene.add(plant); const steam = makeSteam(THREE, scene, -9.6, 19.5, -4.8, 1.6);
+  const fl = new THREE.SpotLight(0xffd9a0, 120, 80, .5, .7, 1.5); fl.position.set(18, 16, 22); fl.target.position.set(4, 4, 0); scene.add(fl); scene.add(fl.target);
+  const pts = []; for (let i = 0; i < 90; i++) { const a = i * 2.4, rr = 26 + (i % 7) * 3; pts.push([Math.cos(a) * rr, Math.sin(a) * rr - 8, 2.2 + (i % 5) * .5]); }
+  const forest = makeForest(THREE, scene, pts, { per: 8, size: .5, seed: 3 });
+  const snow = snowfall(THREE, scene, 2500, [60, 25, 60], [0, 0, 10]);
+  return { scene, camera, bloom: [.8, .5, .82], update: (lt, s) => { steam(lt); snow(lt); forest(() => s.forestOn || 0, lt); camKeys(camera, lt, keys(lt, s)); } };
+}; }
+// поле ёлок, загорающихся волной: p(lt,s) 0..1
+function forestFieldStage(p, keys, o = {}) { return THREE => {
+  const scene = new THREE.Scene(), camera = newCam(THREE, 34);
+  nightWorld(THREE, scene, { fog: o.fog || .006, sh: 60, moon: .5, hemi: .35, gsize: 900 });
+  const pts = [], R = rng(o.seed || 31); for (let i = -40; i < 40; i++) for (let j = 0; j < 70; j++) pts.push([i * 3.2 + (R() - .5) * 1.6, -j * 3.2 + (R() - .5) * 1.6, 1.6 + R() * .8]);
+  const ord = pts.map(([x, z]) => Math.hypot(x, z + 10) / 170);
+  const forest = makeForest(THREE, scene, pts, { per: 6, size: .7, seed: 8 }); const snow = snowfall(THREE, scene, 2000, [60, 25, 60], [0, 0, -10]);
+  return { scene, camera, bloom: [.9, .5, .78], update: (lt, s) => { snow(lt); const k = p(lt, s) * 1.05; forest(i => clamp((k - ord[i]) / .05), lt); camKeys(camera, lt, keys(lt, s)); } };
+}; }
+// глобус ночью: p(lt) доля огней, flt — фильтр точек
+function globeStage(p, o = {}) { return THREE => {
+  const scene = new THREE.Scene(), camera = newCam(THREE, 30);
+  scene.background = new THREE.Color(0x030814); scene.environment = G3.room; scene.environmentIntensity = .2;
+  const sun = new THREE.DirectionalLight(0x9fb8ff, .8); sun.position.set(-10, 6, 10); scene.add(sun);
+  const st = new Float32Array(3000 * 3), R = rng(3); for (let i = 0; i < 3000; i++) { const v = [R() - .5, R() - .5, R() - .5], l = Math.hypot(...v) || 1; st.set(v.map(x => x / l * 300), i * 3); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(st, 3)); scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: .8, color: 0x8899bb })));
+  const glb = makeGlobe(THREE, scene, 5);
+  return { scene, camera, bloom: [.9, .5, .7], update: (lt, s) => { glb.set(p(lt, s), lt, o.pal || BULB, o.flt);
+    glb.grp.rotation.set(o.tilt || .35, (o.rot0 || 0) + lt * (o.spin || .06), 0);
+    camKeys(camera, lt, o.keys ? o.keys(lt, s) : [[0, [0, 1, 17], [0, 0, 0], 30], [s.d + .5, [0, 1, 15], [0, 0, 0], 30]]); } };
+}; }
+// уютная комната с ёлкой и (по желанию) чайником
+function roomTreeStage(o = {}) { return THREE => {
+  const scene = new THREE.Scene(), camera = newCam(THREE, 32);
+  scene.background = new THREE.Color(0x0c0a10); scene.fog = new THREE.Fog(0x0c0a10, 10, 26); scene.environment = G3.room; scene.environmentIntensity = .12;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x3a2618, roughness: .7, roughnessMap: noiseTex(THREE, 256, 120, 60, 31) })); floor.material.roughnessMap.repeat.set(12, 12); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 20), new THREE.MeshStandardMaterial({ color: 0x2c3448, roughness: .9 })); wall.position.set(0, 10, -4); wall.receiveShadow = true; scene.add(wall);
+  scene.add(new THREE.HemisphereLight(0x4060a0, 0x100804, .35));
+  const tree = makeFir(THREE, 2.6, { lights: 160, seed: 12, glow: 3 }); tree.group.position.set(-1.8, 0, -1); scene.add(tree.group);
+  const kettle = makeKettle(THREE); kettle.traverse(x => { if (x.isMesh) x.castShadow = true; }); kettle.position.set(2.2, 0, 0); scene.add(kettle);
+  return { scene, camera, bloom: [.75, .45, .9], update: (lt, s) => { tree.setLights(1, lt, 1);
+    const k = o.kettle ? o.kettle(lt, s) : 0; kettle.scale.setScalar(Math.max(.001, k)); kettle.rotation.y = -.5 + lt * .08;
+    camKeys(camera, lt, o.keys ? o.keys(lt, s) : [[0, [0, 2, 9], [0, 1.4, 0], 32], [s.d + .5, [1, 1.8, 7.5], [0, 1.3, 0], 32]]); } };
+}; }
+function veil3(g, a, y1 = 620) { const gr = g.createLinearGradient(0, 0, 0, y1 + 300); gr.addColorStop(0, `rgba(4,10,22,${a})`); gr.addColorStop(1, 'rgba(4,10,22,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, y1 + 300); }
+function dim3(g, a) { g.fillStyle = `rgba(4,10,22,${a})`; g.fillRect(0, 0, W, H); }
