@@ -1,0 +1,36 @@
+# Досборка ролика из кусков уже прошедшего рендера + кусков, отрендеренных отдельно (релиз).
+#   elki/cloud/final.txt: строка "run=<id рендера> extra=<тег релиза с кусками> segs=<01-06>"
+name: "Лампочка (ёлки): досборка"
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["elki/cloud/final.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  final:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        run: |
+          L=$(cat elki/cloud/final.txt)
+          for kv in $L; do echo "$kv" >> "$GITHUB_OUTPUT"; done
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: elki/cloud, run-id: "${{ steps.cfg.outputs.run }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: chunks-*, merge-multiple: true, path: elki/render/chunks, run-id: "${{ steps.cfg.outputs.run }}", github-token: "${{ github.token }}" }
+      - name: Extra chunks
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download "${{ steps.cfg.outputs.extra }}" --repo "${{ github.repository }}" -D elki/render/chunks --clobber && ls elki/render/chunks | wc -l
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Join chunks + voice
+        working-directory: elki
+        run: python3 cloud/assemble.py elki.mp4 && ls -la render/elki.mp4
+      - name: Publish release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TAG="elki-${{ steps.cfg.outputs.segs }}-f${{ github.run_number }}"
+          gh release create "$TAG" elki/render/elki.mp4 --repo "${{ github.repository }}" --target "${{ github.sha }}" \
+            --title "Лампочка: блоки ${{ steps.cfg.outputs.segs }} (досборка)" --notes "Куски из рендера ${{ steps.cfg.outputs.run }} + ${{ steps.cfg.outputs.extra }}" --prerelease
