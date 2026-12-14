@@ -1,19 +1,26 @@
 // Блок 01 — хук: сколько ёлок зажжёт одна станция + интро канала
 (() => {
 const T = TS['01'];
+function hookStage(THREE) {
+  const scene = new THREE.Scene(), camera = newCam(THREE, 38);
+  nightWorld(THREE, scene, { fog: .012, sh: 12 });
+  const hero = makeFir(THREE, 4, { lights: 160, snow: true, seed: 3 }); scene.add(hero.group);
+  // лес кольцами вокруг героя
+  const R = rng(5), pts = [];
+  for (let i = 0; i < 1400; i++) { const ring = i < 30 ? 1 : i < 220 ? 2 : 3; const rr = ring === 1 ? 6 + R() * 8 : ring === 2 ? 14 + R() * 26 : 40 + R() * 110; const a = R() * 6.283;
+    pts.push([Math.cos(a) * rr, Math.sin(a) * rr - (ring === 3 ? 20 : 0), 2.2 + R() * 2.5, ring, R()]); }
+  const forest = makeForest(THREE, scene, pts, { per: 9, size: .9 });
+  const snow = snowfall(THREE, scene, 2500, [40, 18, 40], [0, 0, 0]);
+  return { scene, camera, bloom: [1.0, .6, .75], update: lt => {
+    hero.setLights(eo(seg(lt, .25, 1.4)), lt, eo(seg(lt, .25, 1.6)));
+    const need = [0, T[1], T[2], T[3]];
+    forest(i => { const p = pts[i]; return eo(seg(lt, need[p[3]] + p[4] * .8, need[p[3]] + .3 + p[4] * .8)); }, lt);
+    snow(lt);
+    camKeys(camera, lt, [[0, [2.2, 1.4, 7.5], [0, 2.3, 0], 40], [T[1] - .2, [1.2, 2, 9.5], [0, 2.4, 0], 40], [T[2] - .2, [0, 5, 26], [0, 2, 0], 38], [T[3] - .2, [0, 18, 60], [0, 0, -10], 36], [T[4] + .5, [0, 40, 115], [0, 0, -25], 34]]);
+  } };
+}
 function hook(g, lt) {
-  blueprint(g, lt, { glow: '#13305a', vx: 0, vy: 0 });
-  // одна ёлка в центре зажигается, потом «сто», «тысяча», «миллион» — поле растёт
-  const stage = lt < T[1] ? 0 : lt < T[2] ? 1 : lt < T[3] ? 2 : 3;
-  const z = [1, .55, .32, .18][stage], zz = lerp(stage ? [1, .55, .32, .18][stage - 1] : 1, z, eio(seg(lt, [0, T[1], T[2], T[3]][stage], [0, T[1], T[2], T[3]][stage] + .7)));
-  g.save(); g.translate(W / 2, H * .62); g.scale(zz, zz);
-  const on = eo(seg(lt, .25, 1.4));
-  tree(g, 0, 330, 640, on, lt, { seq: on, lights: 60 });
-  if (stage >= 1) { const R = rng(2); for (let i = 0; i < 160; i++) { const ring = 1 + Math.floor(i / 16), an = (i % 16) / 16 * 7 + ring;
-    const x = Math.cos(an) * ring * 480, y = 330 + Math.sin(an) * ring * 160 + ring * 60; const need = ring <= 2 ? T[1] : ring <= 5 ? T[2] : T[3];
-    if (lt < need) continue; tree(g, x, y, 420, eo(seg(lt, need + R() * .5, need + .3 + R() * .5)), lt, { lights: 30, seed: i }); } }
-  g.restore();
-  snow(g, lt, .8);
+  draw3(g, 'hook', hookStage, lt);
   kinetic(g, 'СКОЛЬКО ЁЛОК', W / 2, 150, lt, .1, undefined, { size: 96, align: 'center', color: '#fff', spacing: 5 });
   kinetic(g, 'ЗАЖЖЁТ ОДНА АТОМНАЯ СТАНЦИЯ?', W / 2, 250, lt, .6, undefined, { size: 64, align: 'center', color: C.y, spacing: 3 });
   [['100?', T[1], 360], ['1 000?', T[2], 960], ['1 000 000?', T[3], 1560]].forEach(([s, t0, x]) => {
@@ -24,12 +31,22 @@ function honest(g, lt, s) {
   snow(g, lt, .6);
   caption(g, 'считаем честно, по шагам', lt, .2, s.d + 1, { size: 54, y: H - 140 });
 }
+function globeStage(THREE) {
+  const scene = new THREE.Scene(), camera = newCam(THREE, 30);
+  scene.background = new THREE.Color(0x040a18); scene.environment = G3.room; scene.environmentIntensity = .15;
+  const sun = new THREE.DirectionalLight(0x9ec0ff, 1.6); sun.position.set(-10, 6, 8); scene.add(sun);
+  // звёзды
+  const R = rng(3), sp = new Float32Array(1500 * 3); for (let i = 0; i < 1500; i++) { const a = R() * 6.28, b = Math.acos(R() * 2 - 1), r = 300; sp.set([r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)], i * 3); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: .8, color: 0x9fb0d0 })));
+  const gl = makeGlobe(THREE, scene, 5);
+  return { scene, camera, bloom: [1.1, .5, .6], update: (lt, s) => {
+    gl.grp.rotation.y = -1.2 + lt * .12; gl.grp.rotation.x = .35;
+    gl.set(eo(seg(lt, .3, s.d - .3)), lt);
+    camKeys(camera, lt, [[0, [0, 2, 26], [0, 0, 0], 30], [s.d + .5, [0, 1, 17], [0, .3, 0], 30]]);
+  } };
+}
 function planet(g, lt, s) {
-  blueprint(g, lt, { glow: '#13305a' });
-  const p = eo(seg(lt, .3, s.d - .3));
-  const P = worldMap(g, 60, 180, W - 120, 760, 1, { col: 'rgba(120,160,220,.25)' });
-  const R = rng(9); WORLD_DOTS.forEach(([lo, la], i) => { if (i % 3) return; const k = R(); if (k > p) return; const [x, y] = P(lo, la), col = XC[i % XC.length];
-    glow(g, x, y, 14, hexa(col, .45)); g.fillStyle = col; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); });
+  draw3(g, 'globe', globeStage, lt, s);
   kinetic(g, 'ЁЛКА КАЖДОМУ ЧЕЛОВЕКУ', W / 2, 150, lt, .2, undefined, { size: 80, align: 'center', color: '#fff', spacing: 4 });
   kinetic(g, 'НА ПЛАНЕТЕ?', W / 2, 1000, lt, .8, undefined, { size: 80, align: 'center', color: C.y, spacing: 4 });
 }
