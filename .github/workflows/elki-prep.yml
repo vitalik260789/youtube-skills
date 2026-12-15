@@ -38,7 +38,7 @@ jobs:
         run: |
           if [ "${{ inputs.images }}" != "yes" ] && ! grep -q images cloud/prep.txt; then echo skip; exit 0; fi
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          timeout 40m python3 tools/fetch_candidates.py ${{ inputs.list || 'tools/wanted3.tsv' }} || true
+          timeout 40m python3 tools/fetch_candidates.py ${{ inputs.list || 'tools/wanted4.tsv' }} || true
           cd assets/cand && zip -q /tmp/cand.zip * && cd -
           gh release create "elki-prep-cand-${{ github.run_id }}" /tmp/cand.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "prep cand" --notes "служебное"
 
