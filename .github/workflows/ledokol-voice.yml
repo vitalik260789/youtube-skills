@@ -1,0 +1,53 @@
+# «Лампочка» / ледокол: черновая бесплатная озвучка (edge-tts, запасной вариант Piper) + тайминги слов (Whisper)
+# + нарезка на блоки + engine/times.js. Результат коммитится обратно в ветку.
+# Запуск: изменить ledokol/cloud/voice.txt и запушить в ветку claude/**.
+#   В voice.txt: строка "voice=ru-RU-DmitryNeural rate=+0%" (или engine=piper)
+#   Слово "align" без "tts" — только пересчитать тайминги для уже лежащего voice/full/full.mp3 (например, чистовая Lumean).
+name: "Лампочка (ледокол): озвучка"
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["ledokol/cloud/voice.txt"]
+permissions: { contents: write }
+concurrency: { group: ledokol-voice-${{ github.ref }}, cancel-in-progress: false }
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper numpy edge-tts
+      - name: TTS
+        working-directory: ledokol
+        run: |
+          CFG=$(cat cloud/voice.txt)
+          if ! echo "$CFG" | grep -q tts; then echo "no tts"; exit 0; fi
+          VOICE=$(echo "$CFG" | grep -o 'voice=[^ ]*' | cut -d= -f2); VOICE=${VOICE:-ru-RU-DmitryNeural}
+          RATE=$(echo "$CFG" | grep -o 'rate=[^ ]*' | cut -d= -f2); RATE=${RATE:-+0%}
+          ok=0
+          if ! echo "$CFG" | grep -q engine=piper; then
+            python3 tools/tts_edge.py "$VOICE" "$RATE" && ok=1 || echo "edge-tts не сработал"
+          fi
+          if [ $ok = 0 ]; then
+            pip install -q piper-tts
+            B=https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/dmitri/medium
+            curl -sL -o /tmp/v.onnx $B/ru_RU-dmitri-medium.onnx && curl -sL -o /tmp/v.onnx.json $B/ru_RU-dmitri-medium.onnx.json
+            piper -m /tmp/v.onnx -f /tmp/full.wav < voice/full/full.txt
+            ffmpeg -v error -y -i /tmp/full.wav -c:a libmp3lame -b:a 160k voice/full/full.mp3
+          fi
+          ls -la voice/full
+      - name: Words + split + times
+        working-directory: ledokol
+        run: |
+          python3 tools/words.py full
+          B=$(ls voice/tts/*.txt | xargs -n1 basename | sed 's/.txt//' | tr '\n' ' ')
+          python3 tools/split_full.py $B
+          python3 tools/sent_from_words.py $B > voice/align/sentences.log
+          python3 tools/times_js.py
+      - name: Commit back
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add ledokol/voice ledokol/engine/times.js
+          git commit -m "ледокол: озвучка и тайминги (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

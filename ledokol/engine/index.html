@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:'InterL';src:url(fonts/Inter.ttf);font-weight:100 900}html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="lib.js"></script>
+<script src="scenes.js"></script>
+<script src="worlddots.js"></script>
+<script src="kit.js"></script>
+<script src="ice.js"></script>
+<script src="times.js"></script>
+<script src="warp.js"></script>
+<script type="importmap">{"imports":{"three":"./three/three.module.js","three/addons/":"./three/addons/"}}</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+  import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+  import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+  import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+  import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+  window.T3 = { THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoomEnvironment, RoundedBoxGeometry, mergeGeometries };
+  window.dispatchEvent(new Event('t3ready'));
+</script>
+<script src="g3d.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const s = document.createElement('script');
+  s.src = `shots/${q.get('seg')}.js`;
+  s.onload = () => boot(parseFloat(q.get('dur')));
+  s.onerror = () => { window.FAIL = 'no shots file'; };
+  const go = () => document.body.appendChild(s);
+  if (window.T3) go(); else window.addEventListener('t3ready', go, { once: true });
+</script>
+</body></html>

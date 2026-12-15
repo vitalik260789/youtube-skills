@@ -1,0 +1,110 @@
+# «Лампочка» — рендер ролика сразу на многих машинах GitHub.
+#   Запуск: Actions → «Лампочка: рендер» → Run workflow.
+#   1) plan:   режем блоки (озвучка voice/out/NN.mp3 + сцена engine/shots/NN.js) на куски по ~10 секунд
+#   2) render: каждая машина рендерит свои куски без звука
+#   3) final:  склеиваем куски в блоки, кладём озвучку, склеиваем блоки в один MP4 и выкладываем в Releases
+name: "Лампочка (ледокол): рендер"
+
+on:
+  workflow_dispatch:
+    inputs:
+      segments:
+        description: "Какие блоки: 01-06, 03,05 или all"
+        required: true
+        default: "all"
+      machines:
+        description: "Сколько машин сразу (1-20)"
+        required: true
+        default: "20"
+      chunk:
+        description: "Длина куска в секундах"
+        required: true
+        default: "10"
+  # пробный запуск из рабочей ветки: поменять ledokol/cloud/run.txt и запушить
+  push:
+    branches: ["claude/**"]
+    paths: ["ledokol/cloud/run.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ledokol-render-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SEGMENTS: ${{ inputs.segments || 'all' }}
+  MACHINES: ${{ inputs.machines || '20' }}
+  CHUNK: ${{ inputs.chunk || '10' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      machines: ${{ steps.p.outputs.machines }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - id: p
+        working-directory: ledokol
+        run: |
+          M=$(python3 cloud/plan.py "$SEGMENTS" "$MACHINES" "$CHUNK")
+          echo "machines=$M" >> "$GITHUB_OUTPUT"
+          echo "n=$(python3 -c "import json;print(len($M))")" >> "$GITHUB_OUTPUT"
+          python3 -c "import json;p=json.load(open('cloud/plan.json'));print('блоки:',[s['seg'] for s in p['segments']],'кусков:',len(p['chunks']),'машин:',p['machines'])"
+      - uses: actions/upload-artifact@v4
+        with: { name: plan, path: ledokol/cloud/plan.json, retention-days: 3 }
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        m: ${{ fromJSON(needs.plan.outputs.machines) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: ledokol/cloud }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install engine
+        working-directory: ledokol/engine
+        run: npm ci --no-audit --no-fund
+      - name: Render my chunks
+        working-directory: ledokol
+        env: { CHROME_BIN: /usr/bin/google-chrome }
+        run: python3 cloud/render_machine.py ${{ matrix.m }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunks-${{ matrix.m }}
+          path: ledokol/render/chunks/c_*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+  final:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plan, path: ledokol/cloud }
+      - uses: actions/download-artifact@v4
+        with: { pattern: chunks-*, merge-multiple: true, path: ledokol/render/chunks }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Join chunks + voice
+        working-directory: ledokol
+        run: python3 cloud/assemble.py ledokol.mp4 && ls -la render/ledokol.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: ledokol/render/ledokol.mp4, retention-days: 7 }
+      - name: Publish release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          SEGS=$(echo "$SEGMENTS" | tr ',' '_')
+          TAG="ledokol-${SEGS}-r${{ github.run_number }}"
+          gh release create "$TAG" ledokol/render/ledokol.mp4 --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" --title "Лампочка: блоки $SEGMENTS (рендер ${{ github.run_number }})" \
+            --notes "Отрендерено на ${{ needs.plan.outputs.n }} машинах GitHub Actions." --prerelease
+          echo "Скачать: https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

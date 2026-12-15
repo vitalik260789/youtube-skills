@@ -1,0 +1,43 @@
+v_icebreaker	4	icebreaker
+v_icebreaker_ru	3	ледокол
+v_seaice	3	sea ice
+v_ship_ice	3	ship ice breaking
+v_aurora	2	aurora borealis
+v_arctic	2	Arctic ocean ice
+v_murmansk	2	Murmansk
+f_arktika	4	Arktika icebreaker 2016
+f_arktika_ru	3	ледокол Арктика 22220
+f_sibir	2	Sibir icebreaker 2017
+f_ural	2	Ural icebreaker 2019
+f_yakutia	2	Yakutia icebreaker
+f_atomflot	3	Atomflot Murmansk
+f_murmansk	3	Murmansk night
+f_kola	2	Kola Bay winter
+f_lenin	3	Lenin nuclear icebreaker Murmansk
+f_lenin_in	3	Lenin icebreaker interior
+f_50let	3	50 Let Pobedy icebreaker
+f_yamal	2	Yamal icebreaker
+f_nuc_ice	3	nuclear icebreaker ice
+f_lng	3	Christophe de Margerie LNG carrier
+f_lng2	2	Yamal LNG tanker ice
+f_sabetta	3	Sabetta port
+f_seaice	3	sea ice Kara Sea
+f_floes	3	ice floes aerial
+f_channel	3	icebreaker channel ice
+f_polar	3	polar night aurora
+f_ermak	3	Yermak icebreaker 1899
+f_prop	3	icebreaker propeller
+f_bridge	2	icebreaker bridge
+f_ridge	3	pressure ridge sea ice
+f_beset	2	ship beset in ice
+f_satice	2	sea ice satellite Arctic MODIS
+f_elektrichka	2	Russian electric train EMU winter
+f_taymyr	2	Taymyr icebreaker
+f_vaygach	2	Vaygach icebreaker
+f_ob	2	Gulf of Ob
+f_convoy	2	icebreaker convoy ships
+f_dosim	2	dosimeter radiation
+f_firewood	2	splitting firewood axe
+f_northern	2	Northern Sea Route
+f_engine	2	ship engine room
+f_ritm	2	RITM-200

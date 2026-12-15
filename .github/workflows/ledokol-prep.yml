@@ -1,0 +1,44 @@
+# «Лампочка»: подготовка — тайминги слов озвучки и кандидаты картинок с Commons.
+# Запуск: изменить ledokol/cloud/prep.txt и запушить в рабочую ветку (или Run workflow).
+name: "Лампочка (ледокол): подготовка"
+on:
+  workflow_dispatch:
+    inputs:
+      blocks: { description: "Блоки для таймингов", default: "full" }
+      images: { description: "Качать кандидатов картинок (yes/no)", default: "yes" }
+      list: { description: "Список запросов", default: "tools/wanted.tsv" }
+  push:
+    branches: ["claude/**"]
+    paths: ["ledokol/cloud/prep.txt"]
+permissions: { contents: write }
+jobs:
+  words:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper numpy
+      - working-directory: ledokol
+        run: |
+          if ! grep -q words cloud/prep.txt && [ "${{ github.event_name }}" = push ]; then echo skip > /tmp/skip; exit 0; fi
+          python3 tools/words.py ${{ inputs.blocks || 'full' }}
+      - name: Publish (release asset)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ -f /tmp/skip ]; then exit 0; fi
+          cd ledokol/voice/align && zip -q /tmp/words.zip *_words.json
+          gh release create "ledokol-prep-words-${{ github.run_id }}" /tmp/words.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "prep words" --notes "служебное"
+
+  images:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candidates (только если в prep.txt есть слово images, или запуск вручную)
+        working-directory: ledokol
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ "${{ inputs.images }}" != "yes" ] && ! grep -q images cloud/prep.txt; then echo skip; exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          timeout 40m python3 tools/fetch_candidates.py ${{ inputs.list || 'tools/wanted.tsv' }} || true
+          cd assets/cand && zip -q /tmp/cand.zip * && cd -
+          gh release create "ledokol-prep-cand-${{ github.run_id }}" /tmp/cand.zip --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "prep cand" --notes "служебное"
+
