@@ -73,7 +73,7 @@ function makeIcebreaker(THREE, o = {}) {
   const dark = new THREE.MeshStandardMaterial({ color: 0x1d232b, roughness: .4, metalness: .5 });
   const winM = glowMat(THREE, 1.6, 1.2, .7), winB = glowMat(THREE, .7, 1.0, 1.5), winD = new THREE.MeshStandardMaterial({ color: 0x1a2430, roughness: .15, metalness: .6 });
   // надстройка: ступени (x — от кормы к носу)
-  const lv = [[-.6, 4.0, 3.0, .32], [-.5, 3.95, 2.9, .3], [-.3, 3.9, 2.8, .3], [.3, 3.85, 2.6, .3]];
+  const lv = [[-.7, 3.9, 3.0, .34], [-.7, 3.9, 3.0, .3], [-.5, 3.85, 2.95, .3], [-.2, 3.8, 2.9, .3]];
   let y = .78;
   lv.forEach(([x0, x1, w, h], i) => {
     const b = box(THREE, x1 - x0, h, w, wm, .03); b.position.set((x0 + x1) / 2, y + h / 2, 0); grp.add(b);
