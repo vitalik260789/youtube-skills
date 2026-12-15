@@ -105,6 +105,6 @@ jobs:
           SEGS=$(echo "$SEGMENTS" | tr ',' '_')
           TAG="ledokol-${SEGS}-r${{ github.run_number }}"
           gh release create "$TAG" ledokol/render/ledokol.mp4 --repo "${{ github.repository }}" \
-            --target "${{ github.sha }}" --title "Лампочка: блоки $SEGMENTS (рендер ${{ github.run_number }})" \
+            --title "Лампочка: блоки $SEGMENTS (рендер ${{ github.run_number }})" \
             --notes "Отрендерено на ${{ needs.plan.outputs.n }} машинах GitHub Actions." --prerelease
           echo "Скачать: https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

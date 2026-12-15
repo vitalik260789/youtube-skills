@@ -31,5 +31,5 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           TAG="ledokol-${{ steps.cfg.outputs.segs }}-f${{ github.run_number }}"
-          gh release create "$TAG" ledokol/render/ledokol.mp4 --repo "${{ github.repository }}" --target "${{ github.sha }}" \
+          gh release create "$TAG" ledokol/render/ledokol.mp4 --repo "${{ github.repository }}" \
             --title "Лампочка: блоки ${{ steps.cfg.outputs.segs }} (досборка)" --notes "Куски из рендера ${{ steps.cfg.outputs.run }} + ${{ steps.cfg.outputs.extra }}" --prerelease

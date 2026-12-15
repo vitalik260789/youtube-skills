@@ -112,7 +112,7 @@ SCENES.channel = (g, lt, s) => {
   // логотип «Лампочка»: лампа зажигается, название, кнопка «Подписаться» с кликом, на «поехали» — влёт в лампу
   const k = s.k; // {on, title, sub, click, go}
   blueprint(g, lt, { glow: '#2a2a10', vx: 0, vy: 0 });
-  const goP = ei(seg(lt, k.go, s.d + .4));
+  const goP = k.go === undefined ? 0 : ei(seg(lt, k.go, s.d + .4));
   g.save(); g.translate(W / 2, H / 2); g.scale(1 + goP * 9, 1 + goP * 9); g.translate(-W / 2, -H / 2);
   const flick = lt < k.on ? 0 : lt < k.on + .35 ? ([.2, 0, .7, .1, 1][Math.floor((lt - k.on) / .07)] ?? 1) : 1;
   const bx = W / 2 - 330, by = H / 2 - 40;

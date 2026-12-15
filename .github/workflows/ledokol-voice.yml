@@ -46,6 +46,7 @@ jobs:
       - name: Words + split + times
         working-directory: ledokol
         run: |
+          mkdir -p voice/out voice/align
           python3 tools/words.py full
           B=$(ls voice/tts/*.txt | xargs -n1 basename | sed 's/.txt//' | tr '\n' ' ')
           python3 tools/split_full.py $B
