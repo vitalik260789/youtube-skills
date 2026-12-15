@@ -10,7 +10,9 @@ on:
     branches: ["claude/**"]
     paths: ["ledokol/cloud/voice.txt"]
 permissions: { contents: write }
-concurrency: { group: ledokol-voice-${{ github.ref }}, cancel-in-progress: false }
+concurrency:
+  group: "ledokol-voice-${{ github.ref }}"
+  cancel-in-progress: false
 jobs:
   voice:
     runs-on: ubuntu-24.04
