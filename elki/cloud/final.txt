@@ -1,1 +1,1 @@
-run=49389769654 extra=repo segs=01-06
+run=49424074543 extra=repo segs=all
