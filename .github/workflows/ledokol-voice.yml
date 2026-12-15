@@ -28,8 +28,12 @@ jobs:
           VOICE=$(echo "$CFG" | grep -o 'voice=[^ ]*' | cut -d= -f2); VOICE=${VOICE:-ru-RU-DmitryNeural}
           RATE=$(echo "$CFG" | grep -o 'rate=[^ ]*' | cut -d= -f2); RATE=${RATE:-+0%}
           ok=0
-          if ! echo "$CFG" | grep -q engine=piper; then
-            python3 tools/tts_edge.py "$VOICE" "$RATE" && ok=1 || echo "edge-tts не сработал"
+          if echo "$CFG" | grep -q engine=edge; then
+            timeout 20m python3 tools/tts_edge.py "$VOICE" "$RATE" && ok=1 || echo "edge-tts не сработал"
+          elif ! echo "$CFG" | grep -q engine=piper; then
+            pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+            SPK=$(echo "$CFG" | grep -o 'speaker=[^ ]*' | cut -d= -f2)
+            timeout 40m python3 tools/tts_silero.py ${SPK:-eugene} && ok=1 || echo "silero не сработал"
           fi
           if [ $ok = 0 ]; then
             pip install -q piper-tts

@@ -1,1 +1,1 @@
-tts voice=ru-RU-DmitryNeural rate=+0% r2
+tts engine=silero speaker=eugene r3
