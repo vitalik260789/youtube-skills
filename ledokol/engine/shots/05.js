@@ -21,3 +21,9 @@ function sChain(g, lt, s) {
 }
 window.SEG = { shots: [{ t0: 0, type: 'custom', trans: .3, fn: sChain }] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"elektrichka": "assets/img/elektrichka.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 31.63, "t1": 37.47, "src": "elektrichka", "cap": "колёса электрички крутят электромоторы"}
+]);

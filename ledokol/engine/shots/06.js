@@ -7,10 +7,10 @@ const months = THREE => { const scene = new THREE.Scene(), camera = newCam(THREE
   const coal = box(THREE, .8, .8, .8, new THREE.MeshStandardMaterial({ color: 0x1b1b1d, roughness: .9 }), .1); scene.add(coal);
   const m4 = new THREE.Matrix4();
   return { scene, camera, bloom: [.6, .5, .85], update: (lt, s) => { const k = s.kk(lt);
-    coal.position.set(-7, -.9, 0); coal.scale.setScalar(.001 + .999 * back(clamp(k.coal)));
-    for (let i = 0; i < n; i++) { const a = back(clamp(k.u * n * 1.05 - i)); m4.compose(new THREE.Vector3(-3.5 + (i % 12) * 1.0, -.9 + Math.floor(i / 12) * 1.0, 0), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1).multiplyScalar(.001 + .999 * clamp(a))); inst.setMatrixAt(i, m4); }
+    coal.position.set(-8.5, -.9, 0); coal.scale.setScalar(.001 + .999 * back(clamp(k.coal)));
+    for (let i = 0; i < n; i++) { const a = back(clamp(k.u * n * 1.05 - i)); m4.compose(new THREE.Vector3(-6 + (i % 12) * 1.0, -.9 + Math.floor(i / 12) * 1.0, 0), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1).multiplyScalar(.001 + .999 * clamp(a))); inst.setMatrixAt(i, m4); }
     inst.instanceMatrix.needsUpdate = true;
-    camKeys(camera, lt, [[0, [-2, 3, 16], [-1.5, 2, 0], 34], [s.d + .5, [0, 3.2, 17], [-1, 2.2, 0], 34]]); } }; };
+    camKeys(camera, lt, [[0, [-1.5, .6, 17], [-1.5, .3, 0], 34], [s.d + .5, [-1, .8, 18], [-1, .4, 0], 34]]); } }; };
 const full = sailStage({ speed: .3, cam: (lt, s, x) => follow(x, [[0, [24, 6, -14], [0, .5, 0], 30], [s.d + .5, [14, 4, -18], [-2, .5, 0], 30]]) });
 function sProp(g, lt, s) { const st = draw3(g, 'pr06', prop, lt, s);
   topTitle(g, 'ТРИ ВИНТА', lt, .1, r(1, 0), { y: 150 });
@@ -21,10 +21,10 @@ function sProp(g, lt, s) { const st = draw3(g, 'pr06', prop, lt, s);
 function sFuel(g, lt, s) {
   s.kk = l => ({ coal: seg(l, r(6, 5), r(6, 5) + .5), u: seg(l, r(8, 5), r(9, 5) + 1) });
   const st = draw3(g, 'mo06', months, lt, s);
-  if (lt > r(6, 5)) { const [x, y] = proj3(st, -7, 0, 0); txt(g, 'уголь «Ермака»', x, y - 30, { size: 46, align: 'center', alpha: eo(seg(lt, r(6, 5), r(6, 5) + .4)) });
-    txt(g, '≈ 1 месяц', x, y + 340, { size: 60, weight: 700, align: 'center', color: '#c9d4e6', alpha: eo(seg(lt, r(7, 5), r(7, 5) + .4)) }); }
-  if (lt > r(8, 5)) { txt(g, 'топливо «Арктики»', 1130, 180, { size: 50, align: 'center', color: C.g, alpha: eo(seg(lt, r(8, 5), r(8, 5) + .4)) });
-    bigNum(g, 1130, 1000, 7, lt, r(8, 5) + .3, { size: 110, unit: ' лет', dur: 1.4, color: C.g }); }
+  if (lt > r(6, 5)) { const [x, y] = proj3(st, -8.5, 0, 0); txt(g, 'уголь «Ермака»', x, y - 30, { size: 46, align: 'center', alpha: eo(seg(lt, r(6, 5), r(6, 5) + .4)) });
+    txt(g, '≈ 1 месяц', x, y + 160, { size: 60, weight: 700, align: 'center', color: '#c9d4e6', alpha: eo(seg(lt, r(7, 5), r(7, 5) + .4)) }); }
+  if (lt > r(8, 5)) { txt(g, 'топливо «Арктики»', 1130, 260, { size: 50, align: 'center', color: C.g, alpha: eo(seg(lt, r(8, 5), r(8, 5) + .4)) });
+    bigNum(g, 1130, 860, 7, lt, r(8, 5) + .3, { size: 110, unit: ' лет', dur: 1.4, color: C.g }); }
   if (lt > r(9, 5)) kinetic(g, 'СЕМЬ ЛЕТ!', W / 2, 560, lt, r(9, 5), r(10, 5), { size: 160, align: 'center', color: C.y, spacing: 6 }); }
 function sFull(g, lt, s) { draw3(g, 'fu06', full, lt, s); caption(g, 'до ближайшего порта — неделя пути', lt, r(11, 10), s.d + 1); }
 window.SEG = { shots: [

@@ -307,10 +307,10 @@ function routeGlobeStage(o = {}) { return THREE => {
   // ледяная шапка
   const capM = new THREE.MeshStandardMaterial({ color: 0xdfeeff, transparent: true, opacity: .55, roughness: .6, depthWrite: false });
   const cap = new THREE.Mesh(new THREE.SphereGeometry(R * 1.003, 96, 32, 0, 6.3, 0, .38), capM); gl.grp.add(cap);
-  const rt = arcLine(THREE, ROUTE, R, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.3, .4), toneMapped: false }), .012); gl.grp.add(rt.mesh);
-  const mk = (lo, la, c) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 12), glowMat(THREE, ...c)); m.position.copy(geo3(THREE, lo, la, R * 1.015)); gl.grp.add(m); return m; };
+  const rt = arcLine(THREE, ROUTE, R, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.3, .4), toneMapped: false }), .035); gl.grp.add(rt.mesh);
+  const mk = (lo, la, c) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 12), glowMat(THREE, ...c)); m.position.copy(geo3(THREE, lo, la, R * 1.015)); gl.grp.add(m); return m; };
   const mur = mk(33.1, 68.97, [4, 3, 1]), sab = mk(72.1, 71.27, [1, 3, 4]);
-  const ship = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 12), glowMat(THREE, 5, 5, 4)); gl.grp.add(ship);
+  const ship = new THREE.Mesh(new THREE.SphereGeometry(.15, 16, 12), glowMat(THREE, 5, 5, 4)); gl.grp.add(ship);
   const cur = o.current ? arcLine(THREE, [[-40, 50], [-20, 58], [0, 64], [15, 69], [30, 71], [36, 70]], R, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.5, 1.2, .3), toneMapped: false }), .02) : null; if (cur) gl.grp.add(cur.mesh);
   return { scene, camera, bloom: [1, .5, .6], gl, update: (lt, s) => {
     const k = o.k ? o.k(lt, s) : {}; if (cur) drawTube(cur.mesh, k.current || 0);
@@ -406,7 +406,7 @@ function dim3d(g, st, a, b, s, alpha, o = {}) {
   g.restore(); badge(g, s, mx + (o.dx || 0), my + (o.dy === undefined ? -50 : o.dy), alpha, { size: o.size || 44 });
 }
 // подпись к 3D-точке
-function tag3(g, st, p, s, lt, t0, t1, o = {}) { const [x, y, z] = proj3(st, ...p); if (z < 1) label(g, x, y, s, lt, t0, t1, o); }
+function tag3(g, st, p, s, lt, t0, t1, o = {}) { const [x, y, z] = proj3(st, ...p); if (z >= 1) return; if (o.dx === undefined && x > W * .6) o = Object.assign({}, o, { dx: -120 }); label(g, x, y, s, lt, t0, t1, o); }
 // затемнение + карточки вопросов
 function qList(g, items, lt, o = {}) {
   items.forEach(([s, t0], i) => { const a = eo(seg(lt, t0, t0 + .45)); if (a <= 0) return; const y = (o.y || 260) + i * (o.step || 150), x = W / 2 + (1 - a) * 80;

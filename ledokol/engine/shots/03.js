@@ -48,3 +48,10 @@ window.SEG = { shots: [
   { t0: T[23], type: 'custom', fn: sSat },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"l50_bow": "assets/img/l50_bow.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"aurora": "assets/vid/aurora.webm"});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 6.25, "t1": 10.07, "src": "l50_bow"},
+  {"t0": 52.43, "t1": 58.75, "src": "aurora", "vid": true, "cap": "полярная ночь"}
+]);

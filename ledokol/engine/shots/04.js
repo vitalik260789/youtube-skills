@@ -18,3 +18,9 @@ window.SEG = { shots: [
   { t0: T[5], type: 'custom', fn: sWhy },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"arktika_old": "assets/img/arktika_old.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 0.25, "t1": 3.25, "src": "arktika_old", "cap": "отдают швартовы"}
+]);

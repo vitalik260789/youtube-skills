@@ -61,3 +61,10 @@ window.SEG = { shots: [
   { t0: T[20], type: 'channel', trans: .3, k: { on: .1, title: .35, sub: .9, click: 1.7, go: 2.6 } },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"l50_shadow": "assets/img/l50_shadow.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"aurora": "assets/vid/aurora.webm"});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 1.98, "t1": 6.26, "src": "aurora", "vid": true},
+  {"t0": 30.06, "t1": 33.06, "src": "l50_shadow", "cap": "ледокол давит весом"}
+]);

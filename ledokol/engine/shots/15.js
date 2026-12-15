@@ -22,3 +22,9 @@ window.SEG = { shots: [
   { t0: T[11], type: 'custom', fn: sAer },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"taimyr_port": "assets/img/taimyr_port.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 9.09, "t1": 12.09, "src": "taimyr_port", "cap": "Атомфлот, Мурманск"}
+]);

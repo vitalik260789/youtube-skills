@@ -25,10 +25,10 @@ function sBub(g, lt, s) { draw3(g, 'bb09', bub, lt, s);
   if (lt > r(14, 12)) caption(g, 'лёд не прилипает к обшивке', lt, r(14, 12), r(15, 12));
   if (lt > r(15, 12)) caption(g, 'трение падает — идти легче', lt, r(15, 12), s.d + 1); }
 function sDraft(g, lt, s) { const st = draw3(g, 'dr09', draft, lt, s);
-  const [x, y0] = proj3(st, -9.4, 0, 1.8), [, yk] = proj3(st, -9.4, -.9 - .2 * eio(seg(lt, r(18, 16), r(18, 16) + 1.5)) * (1 - eio(seg(lt, r(19, 16) + .5, r(19, 16) + 2))), 1.8);
+  const [x, y0] = proj3(st, -4, 0, 1.8), [, yk] = proj3(st, -4, -.9 - .2 * eio(seg(lt, r(18, 16), r(18, 16) + 1.5)) * (1 - eio(seg(lt, r(19, 16) + .5, r(19, 16) + 2))), 1.8);
   if (lt > r(17, 16)) { const a = eo(seg(lt, r(17, 16), r(17, 16) + .4)); g.save(); g.globalAlpha = a; g.strokeStyle = C.y; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, yk); g.stroke(); g.restore();
     const d = 8.5 + 2 * clamp((yk - y0) / Math.max(1, (yk - y0)) * 0 + eio(seg(lt, r(18, 16), r(18, 16) + 1.5)) * (1 - eio(seg(lt, r(19, 16) + .5, r(19, 16) + 2))));
-    txt(g, d.toFixed(1).replace('.', ',') + ' м', x - 30, (y0 + yk) / 2 + 20, { size: 64, weight: 700, align: 'right', color: C.y, alpha: a }); }
+    txt(g, d.toFixed(1).replace('.', ',') + ' м', x + 30, (y0 + yk) / 2 + 20, { size: 64, weight: 700, align: 'left', color: C.y, alpha: a }); }
   topTitle(g, 'ОСАДКА МЕНЯЕТСЯ', lt, .1, r(19, 16), { y: 150, size: 64 });
   if (lt > r(19, 16)) caption(g, 'открытое море и мелкие устья сибирских рек', lt, r(19, 16), r(21, 16), { y: 150 });
   if (lt > r(21, 16)) badge(g, 'один ледокол вместо двух', W / 2, 150, eo(seg(lt, r(21, 16), r(21, 16) + .4)), { size: 54 }); }
@@ -39,3 +39,11 @@ window.SEG = { shots: [
   { t0: T[16], type: 'custom', fn: sDraft },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"l50_ice": "assets/img/l50_ice.jpg", "ob_pier": "assets/img/ob_pier.jpg", "taymyr_ice": "assets/img/taymyr_ice.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 14.73, "t1": 18.97, "src": "l50_ice"},
+  {"t0": 57.95, "t1": 62.63, "src": "ob_pier", "cap": "Обская губа — мелководье"},
+  {"t0": 62.63, "t1": 66.39, "src": "taymyr_ice", "cap": "мелкосидящий ледокол «Таймыр»"}
+]);

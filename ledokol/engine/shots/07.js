@@ -24,3 +24,9 @@ window.SEG = { shots: [
   { t0: T[8], type: 'custom', fn: sTundra },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"dosimeter": "assets/img/dosimeter.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 15.79, "t1": 18.79, "src": "dosimeter", "cap": "дозиметр"}
+]);

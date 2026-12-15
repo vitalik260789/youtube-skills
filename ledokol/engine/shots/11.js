@@ -26,3 +26,10 @@ window.SEG = { shots: [
   { t0: T[5], type: 'custom', fn: sMap },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"satice": "assets/img/satice.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"arctic_glint": "assets/vid/arctic_glint.webm"});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 19.29, "t1": 26.95, "src": "arctic_glint", "vid": true, "cap": "Арктика из космоса"},
+  {"t0": 36.51, "t1": 41.97, "src": "satice", "cap": "морской лёд со спутника"}
+]);

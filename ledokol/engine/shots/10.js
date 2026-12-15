@@ -19,3 +19,9 @@ window.SEG = { shots: [
   { t0: T[6], type: 'custom', fn: sBelt },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"yamal_ice": "assets/img/yamal_ice.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 9.07, "t1": 12.07, "src": "yamal_ice"}
+]);

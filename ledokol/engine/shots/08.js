@@ -28,3 +28,9 @@ window.SEG = { shots: [
   { t0: T[14], type: 'custom', fn: sTop },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"bow_crack": "assets/img/bow_crack.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 27.75, "t1": 30.75, "src": "bow_crack", "cap": "лёд трескается под носом"}
+]);

@@ -23,3 +23,11 @@ window.SEG = { shots: [
   { t0: T[13], type: 'channel', trans: .3, k: { on: .1, title: .35, sub: .9, click: 2.0, } },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"morvokzal": "assets/img/morvokzal.jpg", "lenin": "assets/img/lenin.jpg", "lenin_bridge": "assets/img/lenin_bridge.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 1.43, "t1": 4.51, "src": "morvokzal", "cap": "морской вокзал Мурманска"},
+  {"t0": 4.51, "t1": 11.09, "src": "lenin", "cap": "атомный ледокол «Ленин»"},
+  {"t0": 19.25, "t1": 22.65, "src": "lenin_bridge", "cap": "сейчас это музей"}
+]);

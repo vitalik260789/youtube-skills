@@ -30,3 +30,10 @@ window.SEG = { shots: [
   { t0: T[11], type: 'custom', fn: sConv },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"beset1": "assets/img/beset1.jpg", "beset2": "assets/img/beset2.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 1.63, "t1": 6.69, "src": "beset1"},
+  {"t0": 9.51, "t1": 12.67, "src": "beset2"}
+]);
