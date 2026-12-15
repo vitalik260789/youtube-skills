@@ -25,7 +25,7 @@ function finale(g, lt, s) {
   if (lt > T[3]) { kinetic(g, 'С НАСТУПАЮЩИМ!', 1320, 900, lt, T[3], undefined, { size: 110, align: 'center', color: C.y, spacing: 5 });
     txt(g, 'канал «Лампочка»', 1320, 990, { size: 44, align: 'center', color: '#fff3d0', alpha: eo(seg(lt, T[4], T[4] + .4)) }); }
 }
-window.SEG = { img: { ctree: 'assets/img/city_tree.jpg' }, shots: [
+window.SEG = { img: { ctree: 'assets/img/lubyanka_tree.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: finale },
-], inserts: [{ t0: 0, t1: 3.6, src: 'ctree', fit: true }] };
+], inserts: [{ t0: 0, t1: 3.6, src: 'ctree' }] };
 })();

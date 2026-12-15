@@ -93,11 +93,11 @@ function today(g, lt, s) {
   card(g, 1360, 300, 700, 330, eo(seg(lt, t(16), t(16) + .4)), {}, g2 => { ltxt(g2, 'сегодня', 0, -110, 56, C.dim, 700); ltxt(g2, 'гирлянда', 0, -10, 74, '#fff', 700); ltxt(g2, 'как чашка кофе', 0, 90, 42, C.g, 600); });
   const q = eo(seg(lt, t(17), t(17) + .4)); if (q > 0) kinetic(g, 'А СКОЛЬКО ОНА ЕСТ?', W / 2, 900, lt, t(17), undefined, { size: 100, align: 'center', color: C.y, spacing: 5 });
 }
-window.SEG = { img: { candles: 'assets/img/candles.jpg', home: 'assets/img/home_tree.jpg' }, shots: [
+window.SEG = { img: { candles: 'assets/img/candles.jpg', home: 'assets/img/street_garland.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: intro },
   { t0: T[2], type: 'photo', src: 'candles', trans: .35, cam: { from: [1.0, .5, .5, 0], to: [1.15, .55, .45, 0] }, labels: [{ text: 'свечи на ёлке', t0: .4 }] },
   { t0: T[5], type: 'custom', trans: .35, fn: fire },
   { t0: T[7], type: 'custom', trans: .35, fn: johnson },
   { t0: T[14], type: 'custom', trans: .35, fn: today },
-], inserts: [{ t0: T[16] - .2, t1: Math.max(T[17], T[16] + 3.2), src: 'home', fit: true }] };
+], inserts: [{ t0: T[16] - .2, t1: Math.max(T[17], T[16] + 3.2), src: 'home' }] };
 })();

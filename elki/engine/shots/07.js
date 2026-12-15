@@ -106,7 +106,7 @@ function vsKettle(g, lt, s) {
   if (lt > t(23)) { g.fillStyle = `rgba(4,10,22,${.6 * eo(seg(lt, t(23), t(23) + .3))})`; g.fillRect(0, 0, W, H);
     kinetic(g, 'ВКЛЮЧАЕМ!', W / 2, 580, lt, t(23), undefined, { size: 170, align: 'center', color: C.y, spacing: 8 }); }
 }
-window.SEG = { vid: { bubblev: 'assets/vid/bubble_light_v.webm' }, img: { ledc: 'assets/img/led_close.jpg',  old: 'assets/img/old_snow.jpg', bulb: 'assets/img/old_bulb.jpg', led: 'assets/img/led_tree.jpg' }, shots: [
+window.SEG = { vid: { bubblev: 'assets/vid/bubble_light_v.webm' }, img: { ledc: 'assets/img/led_close.jpg',  old: 'assets/img/old_snow.jpg', bulb: 'assets/img/old_bulb.jpg', led: 'assets/img/led_pink.jpg' }, shots: [
   { t0: 0, type: 'custom', trans: .3, fn: heroes },
   { t0: T[1], type: 'photo', src: 'old', trans: .35, cam: { from: [1.0, .5, .5, 0], to: [1.14, .5, .5, 0] }, labels: [{ text: 'гирлянда на лампочках накаливания', t0: .3 }] },
   { t0: T[3], type: 'photo', src: 'bulb', trans: .35, cam: { from: [1.0, .55, .6, 0], to: [1.3, .58, .72, 0] }, labels: [{ text: 'внутри — тонкая проволочка, она раскаляется', t0: .3 }] },
@@ -114,5 +114,5 @@ window.SEG = { vid: { bubblev: 'assets/vid/bubble_light_v.webm' }, img: { ledc: 
   { t0: T[10], type: 'custom', trans: .35, fn: compare },
   { t0: T[12], type: 'custom', trans: .35, fn: oneTree },
   { t0: T[20], type: 'custom', trans: .35, fn: vsKettle },
-], inserts: [{ t0: T[4], t1: T[4] + 3.3, src: 'bubblev', vid: true, cap: 'старая ёлочная лампочка' }, { t0: T[9] + .2, t1: T[10] + .3, src: 'ledc' }, { t0: T[8], t1: Math.max(T[10], T[8] + 3.2), src: 'led', fit: true, cap: 'светодиодная гирлянда' }] };
+], inserts: [{ t0: T[4], t1: T[4] + 3.3, src: 'bubblev', vid: true, cap: 'старая ёлочная лампочка' }, { t0: T[9] + .2, t1: T[10] + .3, src: 'ledc' }, { t0: T[8], t1: Math.max(T[10], T[8] + 3.2), src: 'led', cap: 'светодиодная гирлянда' }] };
 })();
