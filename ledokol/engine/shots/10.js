@@ -20,8 +20,10 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"yamal_ice": "assets/img/yamal_ice.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"px_ib_ice": "assets/img/px_ib_ice.jpg", "yamal_ice": "assets/img/yamal_ice.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"px_icecracks": "assets/vid/px_icecracks.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 9.07, "t1": 12.07, "src": "yamal_ice"}
+  {"t0": 0, "t1": 4.07, "src": "px_ib_ice", "fi": 0},
+  {"t0": 9.07, "t1": 12.07, "src": "yamal_ice"},
+  {"t0": 25.65, "t1": 32.13, "src": "px_icecracks", "vid": true, "fo": 0}
 ]);

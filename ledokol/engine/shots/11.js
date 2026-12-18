@@ -27,9 +27,13 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"satice": "assets/img/satice.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {"arctic_glint": "assets/vid/arctic_glint.webm"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"px_yamal": "assets/img/px_yamal.jpg", "satice": "assets/img/satice.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"px_lng": "assets/vid/px_lng.webm", "arctic_glint": "assets/vid/arctic_glint.webm", "px_floe_edge": "assets/vid/px_floe_edge.webm", "px_iceberg_top": "assets/vid/px_iceberg_top.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 19.29, "t1": 26.95, "src": "arctic_glint", "vid": true, "cap": "Арктика из космоса"},
-  {"t0": 36.51, "t1": 41.97, "src": "satice", "cap": "морской лёд со спутника"}
+  {"t0": 7.25, "t1": 13.13, "src": "px_lng", "vid": true, "cap": "газовоз", "fo": 0},
+  {"t0": 12.43, "t1": 19.99, "src": "px_yamal", "cap": "полуостров Ямал", "fo": 0},
+  {"t0": 19.29, "t1": 27.65, "src": "arctic_glint", "vid": true, "cap": "Арктика из космоса", "fo": 0},
+  {"t0": 26.95, "t1": 32.07, "src": "px_floe_edge", "vid": true, "cap": "разводье"},
+  {"t0": 36.51, "t1": 41.97, "src": "satice", "cap": "морской лёд со спутника"},
+  {"t0": 49.27, "t1": 57.41, "src": "px_iceberg_top", "vid": true, "fo": 0}
 ]);

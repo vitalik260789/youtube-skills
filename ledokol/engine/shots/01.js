@@ -62,9 +62,12 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"l50_shadow": "assets/img/l50_shadow.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {"aurora": "assets/vid/aurora.webm"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"px_gas_tanker": "assets/img/px_gas_tanker.jpg", "l50_shadow": "assets/img/l50_shadow.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"aurora": "assets/vid/aurora.webm", "px_icefield": "assets/vid/px_icefield.webm", "px_packice": "assets/vid/px_packice.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 1.98, "t1": 6.26, "src": "aurora", "vid": true},
-  {"t0": 30.06, "t1": 33.06, "src": "l50_shadow", "cap": "ледокол давит весом"}
+  {"t0": 0, "t1": 6.26, "src": "aurora", "vid": true, "fi": 0},
+  {"t0": 11.24, "t1": 14.3, "src": "px_icefield", "vid": true},
+  {"t0": 18.04, "t1": 22.4, "src": "px_gas_tanker", "cap": "газовоз"},
+  {"t0": 30.06, "t1": 33.06, "src": "l50_shadow", "cap": "ледокол давит весом"},
+  {"t0": 54.0, "t1": 61.14, "src": "px_packice", "vid": true}
 ]);

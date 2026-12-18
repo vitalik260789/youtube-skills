@@ -40,10 +40,12 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"l50_ice": "assets/img/l50_ice.jpg", "ob_pier": "assets/img/ob_pier.jpg", "taymyr_ice": "assets/img/taymyr_ice.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"px_drift_ice": "assets/img/px_drift_ice.jpg", "l50_ice": "assets/img/l50_ice.jpg", "ob_pier": "assets/img/ob_pier.jpg", "taymyr_ice": "assets/img/taymyr_ice.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"px_bubbles": "assets/vid/px_bubbles.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 0, "t1": 3.15, "src": "px_drift_ice", "fi": 0},
   {"t0": 14.73, "t1": 18.97, "src": "l50_ice"},
-  {"t0": 57.95, "t1": 62.63, "src": "ob_pier", "cap": "Обская губа — мелководье"},
-  {"t0": 62.63, "t1": 66.39, "src": "taymyr_ice", "cap": "мелкосидящий ледокол «Таймыр»"}
+  {"t0": 40.97, "t1": 44.57, "src": "px_bubbles", "vid": true},
+  {"t0": 57.95, "t1": 63.33, "src": "ob_pier", "cap": "Обская губа — мелководье", "fo": 0},
+  {"t0": 62.63, "t1": 67.52, "src": "taymyr_ice", "cap": "мелкосидящий ледокол «Таймыр»", "fo": 0}
 ]);

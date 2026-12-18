@@ -19,8 +19,11 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"arktika_old": "assets/img/arktika_old.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"arktika_old": "assets/img/arktika_old.jpg", "px_bow_ice": "assets/img/px_bow_ice.jpg", "px_tanker_port": "assets/img/px_tanker_port.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"px_tanker_bow": "assets/vid/px_tanker_bow.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 0.25, "t1": 3.25, "src": "arktika_old", "cap": "отдают швартовы"}
+  {"t0": 0, "t1": 3.95, "src": "arktika_old", "cap": "отдают швартовы", "fo": 0, "fi": 0},
+  {"t0": 3.25, "t1": 6.85, "src": "px_tanker_bow", "vid": true},
+  {"t0": 11.67, "t1": 17.81, "src": "px_bow_ice", "cap": "впереди — лёд"},
+  {"t0": 20.87, "t1": 25.1, "src": "px_tanker_port", "fo": 0}
 ]);

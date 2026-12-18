@@ -281,7 +281,8 @@ function blueprint(g, lt, o = {}) {
 function drawInserts(t) {
   for (const ins of (window.SEG.inserts || [])) {
     const lt = t - ins.t0, d = ins.t1 - ins.t0; if (lt < 0 || lt > d) continue;
-    const a = Math.min(clamp(lt / .35), clamp((d - lt) / .35));
+    const fi = ins.fi === undefined ? .35 : ins.fi, fo = ins.fo === undefined ? .35 : ins.fo;
+    const a = Math.min(fi ? clamp(lt / fi) : 1, fo ? clamp((d - lt) / fo) : 1);
     if (ins.grid) { drawGrid(lt, d, a, ins); continue; }
     if (ins.card) { const [x, y, w, h] = ins.card; resetCtx(ctx); photoCard(ctx, IMG[ins.src], x, y, w, h, a, ins.cardCap); continue; }
     const s = Object.assign({ d, trans: .35, cam: { from: [1.0, .5, .5, 0], to: [1.15, .5, .45, 0] } }, ins);

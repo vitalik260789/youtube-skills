@@ -33,3 +33,9 @@ window.SEG = { shots: [
   { t0: T[10], type: 'custom', fn: sFull },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"px_ib_nuclear": "assets/img/px_ib_nuclear.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 29.45, "t1": 38.08, "src": "px_ib_nuclear", "fo": 0}
+]);

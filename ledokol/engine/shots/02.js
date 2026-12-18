@@ -22,9 +22,9 @@ window.SEG = { shots: [
 window.SEG.img = Object.assign(window.SEG.img || {}, {"murmansk_night": "assets/img/murmansk_night.jpg", "atomflot": "assets/img/atomflot.jpg", "kola_port": "assets/img/kola_port.jpg", "yamal_port": "assets/img/yamal_port.jpg", "yakutia_launch": "assets/img/yakutia_launch.jpg"});
 window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 0.25, "t1": 3.41, "src": "murmansk_night", "cap": "Мурманск"},
+  {"t0": 0, "t1": 4.11, "src": "murmansk_night", "cap": "Мурманск", "fo": 0, "fi": 0},
   {"t0": 3.41, "t1": 6.41, "src": "atomflot", "cap": "база атомных ледоколов"},
-  {"t0": 11.13, "t1": 16.43, "src": "kola_port", "cap": "Кольский залив зимой"},
+  {"t0": 11.13, "t1": 17.13, "src": "kola_port", "cap": "Кольский залив зимой", "fo": 0},
   {"t0": 16.43, "t1": 20.57, "src": "yamal_port"},
   {"t0": 24.97, "t1": 27.97, "src": "yakutia_launch", "cap": "спуск на воду «Якутии»"}
 ]);

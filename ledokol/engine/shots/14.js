@@ -31,9 +31,11 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"beset1": "assets/img/beset1.jpg", "beset2": "assets/img/beset2.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"beset1": "assets/img/beset1.jpg", "beset2": "assets/img/beset2.jpg", "px_drift_ice2": "assets/img/px_drift_ice2.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"px_ship_winter": "assets/vid/px_ship_winter.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 1.63, "t1": 6.69, "src": "beset1"},
-  {"t0": 9.51, "t1": 12.67, "src": "beset2"}
+  {"t0": 0, "t1": 6.69, "src": "beset1", "fi": 0},
+  {"t0": 9.51, "t1": 12.67, "src": "beset2"},
+  {"t0": 31.93, "t1": 37.27, "src": "px_drift_ice2", "fo": 0},
+  {"t0": 36.57, "t1": 44.35, "src": "px_ship_winter", "vid": true, "fo": 0}
 ]);

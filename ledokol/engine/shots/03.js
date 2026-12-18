@@ -49,9 +49,14 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"l50_bow": "assets/img/l50_bow.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {"aurora": "assets/vid/aurora.webm"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"l50_bow": "assets/img/l50_bow.jpg", "px_sauna": "assets/img/px_sauna.jpg", "px_pool": "assets/img/px_pool.jpg", "px_wheelhouse": "assets/img/px_wheelhouse.jpg", "px_control": "assets/img/px_control.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"px_brokenice": "assets/vid/px_brokenice.webm", "px_aurora_sea": "assets/vid/px_aurora_sea.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 6.25, "t1": 10.07, "src": "l50_bow"},
-  {"t0": 52.43, "t1": 58.75, "src": "aurora", "vid": true, "cap": "полярная ночь"}
+  {"t0": 6.25, "t1": 10.77, "src": "l50_bow", "fo": 0},
+  {"t0": 10.07, "t1": 14.97, "src": "px_brokenice", "vid": true},
+  {"t0": 21.17, "t1": 25.69, "src": "px_sauna", "cap": "баня", "fo": 0},
+  {"t0": 24.99, "t1": 29.19, "src": "px_pool", "cap": "бассейн"},
+  {"t0": 36.61, "t1": 39.61, "src": "px_wheelhouse", "cap": "ходовой мостик"},
+  {"t0": 46.11, "t1": 53.13, "src": "px_control", "fo": 0},
+  {"t0": 52.43, "t1": 58.75, "src": "px_aurora_sea", "vid": true, "cap": "полярная ночь"}
 ]);

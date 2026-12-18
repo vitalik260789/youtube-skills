@@ -24,10 +24,12 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"morvokzal": "assets/img/morvokzal.jpg", "lenin": "assets/img/lenin.jpg", "lenin_bridge": "assets/img/lenin_bridge.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"morvokzal": "assets/img/morvokzal.jpg", "lenin": "assets/img/lenin.jpg", "lenin_bridge": "assets/img/lenin_bridge.jpg", "px_seaice_top": "assets/img/px_seaice_top.jpg", "px_moon_sea": "assets/img/px_moon_sea.jpg"});
 window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 1.43, "t1": 4.51, "src": "morvokzal", "cap": "морской вокзал Мурманска"},
+  {"t0": 0, "t1": 5.21, "src": "morvokzal", "cap": "морской вокзал Мурманска", "fo": 0, "fi": 0},
   {"t0": 4.51, "t1": 11.09, "src": "lenin", "cap": "атомный ледокол «Ленин»"},
-  {"t0": 19.25, "t1": 22.65, "src": "lenin_bridge", "cap": "сейчас это музей"}
+  {"t0": 19.25, "t1": 23.35, "src": "lenin_bridge", "cap": "сейчас это музей", "fo": 0},
+  {"t0": 22.65, "t1": 32.11, "src": "px_seaice_top", "fo": 0},
+  {"t0": 31.41, "t1": 36.41, "src": "px_moon_sea"}
 ]);

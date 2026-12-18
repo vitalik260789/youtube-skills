@@ -52,11 +52,14 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"convoy": "assets/img/convoy.jpg", "ridge1": "assets/img/ridge1.jpg", "ridge2": "assets/img/ridge2.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {"seaice_cycle": "assets/vid/seaice_cycle.webm"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"convoy": "assets/img/convoy.jpg", "ridge1": "assets/img/ridge1.jpg", "px_ship_ice": "assets/img/px_ship_ice.jpg", "ridge2": "assets/img/ridge2.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"seaice_cycle": "assets/vid/seaice_cycle.webm", "px_frozen_coast": "assets/vid/px_frozen_coast.webm", "px_blizzard": "assets/vid/px_blizzard.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 0.18, "t1": 3.76, "src": "convoy", "cap": "караван во льдах"},
+  {"t0": 0, "t1": 3.76, "src": "convoy", "cap": "караван во льдах", "fi": 0},
+  {"t0": 24.76, "t1": 29.42, "src": "px_ship_ice"},
   {"t0": 38.98, "t1": 43.92, "src": "seaice_cycle", "vid": true, "cap": "лёд всё время в движении"},
-  {"t0": 56.26, "t1": 59.26, "src": "ridge1", "cap": "торосы — следы сжатия"},
+  {"t0": 56.26, "t1": 62.32, "src": "ridge1", "cap": "торосы — следы сжатия", "fo": 0},
+  {"t0": 61.62, "t1": 68.84, "src": "px_frozen_coast", "vid": true, "fo": 0},
+  {"t0": 68.14, "t1": 75.14, "src": "px_blizzard", "vid": true, "fo": 0},
   {"t0": 74.44, "t1": 77.94, "src": "ridge2"}
 ]);

@@ -25,8 +25,10 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"dosimeter": "assets/img/dosimeter.jpg"});
-window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"px_core": "assets/img/px_core.jpg", "dosimeter": "assets/img/dosimeter.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {"px_taiga": "assets/vid/px_taiga.webm"});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
-  {"t0": 15.79, "t1": 18.79, "src": "dosimeter", "cap": "дозиметр"}
+  {"t0": 3.97, "t1": 7.81, "src": "px_core"},
+  {"t0": 15.79, "t1": 18.79, "src": "dosimeter", "cap": "дозиметр"},
+  {"t0": 31.93, "t1": 35.21, "src": "px_taiga", "vid": true, "cap": "Якутия"}
 ]);

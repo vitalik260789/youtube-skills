@@ -28,3 +28,10 @@ window.SEG = { shots: [
   { t0: T[10], type: 'custom', fn: sTop },
 ] };
 })();
+// --- вставки живых фото (tools/inserts.py) ---
+window.SEG.img = Object.assign(window.SEG.img || {}, {"px_lng_carrier": "assets/img/px_lng_carrier.jpg", "px_bridge_radar": "assets/img/px_bridge_radar.jpg"});
+window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
+window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 0, "t1": 9.81, "src": "px_lng_carrier", "cap": "газовоз", "fi": 0},
+  {"t0": 47.45, "t1": 52.58, "src": "px_bridge_radar", "fo": 0}
+]);

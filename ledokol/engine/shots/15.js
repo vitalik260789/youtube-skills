@@ -23,8 +23,9 @@ window.SEG = { shots: [
 ] };
 })();
 // --- вставки живых фото (tools/inserts.py) ---
-window.SEG.img = Object.assign(window.SEG.img || {}, {"taimyr_port": "assets/img/taimyr_port.jpg"});
+window.SEG.img = Object.assign(window.SEG.img || {}, {"px_lng_terminal": "assets/img/px_lng_terminal.jpg", "taimyr_port": "assets/img/taimyr_port.jpg"});
 window.SEG.vid = Object.assign(window.SEG.vid || {}, {});
 window.SEG.inserts = (window.SEG.inserts || []).concat([
+  {"t0": 2.75, "t1": 9.79, "src": "px_lng_terminal", "fo": 0},
   {"t0": 9.09, "t1": 12.09, "src": "taimyr_port", "cap": "Атомфлот, Мурманск"}
 ]);
